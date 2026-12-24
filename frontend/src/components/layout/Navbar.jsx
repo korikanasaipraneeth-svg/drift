@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Search, ShoppingBag, Menu, User, ArrowUpRight, X } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Search, ShoppingBag, Menu, User, ArrowUpRight, X, Loader2 } from "lucide-react";
 
 const heroLinks = [
   { label: "Home", href: "#home", active: true },
@@ -32,7 +33,19 @@ function LogoMark() {
 }
 
 export default function Navbar({ variant = "hero", cartCount = 2 }) {
+  const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [navigatingTo, setNavigatingTo] = useState(null);
+
+  const handleAuthNav = (e, path, key) => {
+    e.preventDefault();
+    if (navigatingTo) return;
+    setNavigatingTo(key);
+    setMobileOpen(false);
+    setTimeout(() => {
+      router.push(path);
+    }, 260);
+  };
 
   if (variant === "shop") {
     return (
@@ -129,20 +142,44 @@ export default function Navbar({ variant = "hero", cartCount = 2 }) {
 
         <Link
           href="/sign-in"
-          className="hidden items-center gap-1.5 rounded-full border border-ink/80 bg-white px-4 py-2 text-xs font-medium text-ink transition-all duration-200 hover:border-ink hover:bg-black/[0.04] sm:inline-flex"
+          onClick={(e) => handleAuthNav(e, "/sign-in", "sign-in")}
+          className="hidden items-center gap-1.5 rounded-full border border-ink/80 bg-white px-4 py-2 text-xs font-medium text-ink transition-all duration-200 hover:border-ink hover:bg-black/[0.04] active:scale-95 sm:inline-flex"
         >
-          <User size={14} strokeWidth={1.75} />
-          <span>Sign In</span>
+          {navigatingTo === "sign-in" ? (
+            <Loader2 size={14} className="animate-spin" />
+          ) : (
+            <User size={14} strokeWidth={1.75} />
+          )}
+          <span>{navigatingTo === "sign-in" ? "Loading..." : "Sign In"}</span>
         </Link>
 
         <Link
           href="/sign-up"
-          className="hidden items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-ink/85 hover:shadow-md sm:inline-flex"
+          onClick={(e) => handleAuthNav(e, "/sign-up", "sign-up")}
+          className="hidden items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-ink/85 hover:shadow-md active:scale-95 sm:inline-flex"
         >
-          <ArrowUpRight size={14} strokeWidth={2} />
-          <span>Sign Up</span>
+          {navigatingTo === "sign-up" ? (
+            <Loader2 size={14} className="animate-spin" />
+          ) : (
+            <ArrowUpRight size={14} strokeWidth={2} />
+          )}
+          <span>{navigatingTo === "sign-up" ? "Loading..." : "Sign Up"}</span>
         </Link>
       </div>
+
+      {navigatingTo && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#faf8f5]/85 backdrop-blur-sm transition-opacity duration-300"
+          aria-live="polite"
+        >
+          <div className="flex flex-col items-center gap-3">
+            <span className="text-sm font-semibold tracking-[0.28em] text-[#141414]">
+              DRIFT
+            </span>
+            <Loader2 size={20} className="animate-spin text-[#141414]/70" />
+          </div>
+        </div>
+      )}
 
       {mobileOpen && (
         <div className="absolute left-6 right-6 top-full z-50 mt-2 rounded-2xl border border-black/10 bg-white/95 p-5 shadow-lg backdrop-blur-md lg:hidden">
