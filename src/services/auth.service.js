@@ -1,0 +1,48 @@
+import crypto from "crypto";
+import { findUserByEmail, createUser } from "@/repositories/user.repository";
+import { hashPassword, verifyPassword, setSessionCookie, clearSessionCookie, getSessionUser } from "@/lib/auth";
+import { AppError } from "@/middleware/api-handler";
+
+function sanitizeUser(user) {
+  return {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    role: user.role || "customer",
+  };
+}
+
+export function loginUser({ email, password }) {
+  const user = findUserByEmail(email);
+  if (!user || !verifyPassword(password, user.passwordHash)) {
+    throw new AppError("Invalid email or password.", 401);
+  }
+  setSessionCookie(user);
+  return sanitizeUser(user);
+}
+
+export function registerUser({ name, email, password }) {
+  if (findUserByEmail(email)) {
+    throw new AppError("An account with this email already exists.", 409);
+  }
+  const newUser = {
+    id: crypto.randomUUID(),
+    name,
+    email,
+    passwordHash: hashPassword(password),
+    role: "customer",
+    createdAt: new Date().toISOString(),
+  };
+  createUser(newUser);
+  setSessionCookie(newUser);
+  return sanitizeUser(newUser);
+}
+
+export function logoutUser() {
+  clearSessionCookie();
+}
+
+export function getCurrentUser() {
+  const user = getSessionUser();
+  return user ? sanitizeUser(user) : null;
+}
