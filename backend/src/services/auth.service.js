@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import { findUserByEmail, createUser } from "@backend/repositories/user.repository";
 import { hashPassword, verifyPassword, setSessionCookie, clearSessionCookie, getSessionUser } from "@backend/lib/auth";
+import { ensureSeeded } from "@backend/lib/seed";
 import { AppError } from "@backend/middleware/api-handler";
 
 function sanitizeUser(user) {
@@ -13,6 +14,7 @@ function sanitizeUser(user) {
 }
 
 export function loginUser({ email, password }) {
+  ensureSeeded();
   const user = findUserByEmail(email);
   if (!user || !verifyPassword(password, user.passwordHash)) {
     throw new AppError("Invalid email or password.", 401);
@@ -22,6 +24,7 @@ export function loginUser({ email, password }) {
 }
 
 export function registerUser({ name, email, password }) {
+  ensureSeeded();
   if (findUserByEmail(email)) {
     throw new AppError("An account with this email already exists.", 409);
   }

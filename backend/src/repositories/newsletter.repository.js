@@ -1,13 +1,15 @@
-import { readDb, writeDb } from "@backend/lib/db";
+import { prisma } from "@backend/lib/prisma";
 
-export function findSubscriberByEmail(email) {
-  const db = readDb();
-  return db.newsletter.find((entry) => entry.email === email) || null;
+export async function findSubscriberByEmail(email) {
+  return prisma.newsletterSubscriber.findUnique({
+    where: { email: email.toLowerCase().trim() },
+  });
 }
 
-export function addSubscriber(entry) {
-  const db = readDb();
-  db.newsletter.push(entry);
-  writeDb(db);
-  return entry;
+export async function addSubscriber(entry) {
+  return prisma.newsletterSubscriber.create({
+    data: {
+      email: entry.email.toLowerCase().trim(),
+    },
+  });
 }

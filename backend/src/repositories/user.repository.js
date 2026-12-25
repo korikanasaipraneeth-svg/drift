@@ -1,13 +1,26 @@
-import { readDb, writeDb } from "@backend/lib/db";
+import { prisma } from "@backend/lib/prisma";
 
-export function findUserByEmail(email) {
-  const db = readDb();
-  return db.users.find((u) => u.email === email) || null;
+export async function findUserByEmail(email) {
+  return prisma.user.findUnique({
+    where: { email: email.toLowerCase().trim() },
+  });
 }
 
-export function createUser(user) {
-  const db = readDb();
-  db.users.push(user);
-  writeDb(db);
-  return user;
+export async function findUserById(id) {
+  return prisma.user.findUnique({
+    where: { id },
+  });
+}
+
+export async function createUser(user) {
+  return prisma.user.create({
+    data: {
+      id: user.id,
+      email: user.email.toLowerCase().trim(),
+      passwordHash: user.passwordHash,
+      name: user.name,
+      role: user.role || "customer",
+      isActive: user.isActive !== undefined ? user.isActive : true,
+    },
+  });
 }
