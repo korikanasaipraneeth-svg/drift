@@ -11,12 +11,14 @@ const nextConfig = {
   },
   experimental: {
     optimizePackageImports: ["lucide-react", "gsap", "three", "@react-three/drei"],
+    serverComponentsExternalPackages: ["@prisma/client", "mongoose"],
   },
   webpack: (config) => {
-    config.resolve.modules = [
-      path.resolve(__dirname, "node_modules"),
-      ...(config.resolve.modules || ["node_modules"]),
-    ];
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      "@prisma/client": path.resolve(__dirname, "node_modules/@prisma/client"),
+      mongoose: path.resolve(__dirname, "node_modules/mongoose"),
+    };
     return config;
   },
 };
