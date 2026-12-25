@@ -1,0 +1,53 @@
+services:
+  # ----------------------------------------------------------------------------
+  # DRIFT Next.js Application
+  # ----------------------------------------------------------------------------
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: drift-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./frontend/.env
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - MONGODB_URI=mongodb://mongo:27017/drift
+    depends_on:
+      mongo:
+        condition: service_healthy
+    volumes:
+      - ./database:/app/database
+    networks:
+      - drift-network
+
+  # ----------------------------------------------------------------------------
+  # MongoDB Database
+  # ----------------------------------------------------------------------------
+  mongo:
+    image: mongo:7
+    container_name: drift-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - drift-network
+
+volumes:
+  mongo-data:
+    driver: local
+
+networks:
+  drift-network:
+    driver: bridge

@@ -1,0 +1,23 @@
+# Git & IDE
+.git
+.gitignore
+.vscode
+.idea
+
+# Dependencies & Build Artifacts
+node_modules
+frontend/node_modules
+frontend/.next
+backend/node_modules
+
+# Environment & Secrets
+.env
+frontend/.env
+.env.local
+frontend/.env.local
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
