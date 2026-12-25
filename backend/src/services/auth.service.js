@@ -13,9 +13,9 @@ function sanitizeUser(user) {
   };
 }
 
-export function loginUser({ email, password }) {
+export async function loginUser({ email, password }) {
   ensureSeeded();
-  const user = findUserByEmail(email);
+  const user = await findUserByEmail(email);
   if (!user || !verifyPassword(password, user.passwordHash)) {
     throw new AppError("Invalid email or password.", 401);
   }
@@ -23,9 +23,9 @@ export function loginUser({ email, password }) {
   return sanitizeUser(user);
 }
 
-export function registerUser({ name, email, password }) {
+export async function registerUser({ name, email, password }) {
   ensureSeeded();
-  if (findUserByEmail(email)) {
+  if (await findUserByEmail(email)) {
     throw new AppError("An account with this email already exists.", 409);
   }
   const newUser = {
@@ -36,7 +36,7 @@ export function registerUser({ name, email, password }) {
     role: "customer",
     createdAt: new Date().toISOString(),
   };
-  createUser(newUser);
+  await createUser(newUser);
   setSessionCookie(newUser);
   return sanitizeUser(newUser);
 }

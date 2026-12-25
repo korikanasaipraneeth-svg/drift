@@ -9,7 +9,7 @@ export const POST = withApiHandler(async (request) => {
 
   const body = await request.json();
   const input = validateLoginInput(body);
-  const user = loginUser(input);
+  const user = await loginUser(input);
 
   return NextResponse.json({ user });
 });

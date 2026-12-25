@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import AuthShell from "@/components/auth/AuthShell";
+import { useStorefront } from "@/context/StorefrontContext";
 
 function GoogleIcon() {
   return (
@@ -29,8 +30,10 @@ function GoogleIcon() {
   );
 }
 
-export default function SignInPage() {
+function SignInContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const { refreshAuth } = useStorefront();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -42,7 +45,7 @@ export default function SignInPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!email || !password) return;
+    if (!email || !password || loading || submitted) return;
     setLoading(true);
     setError("");
     try {
@@ -56,7 +59,10 @@ export default function SignInPage() {
         setError(data.error || "Sign in failed. Please check your credentials.");
         return;
       }
-      setSubmitted(true);
+      await refreshAuth();
+      const nextPath = searchParams.get("next");
+      router.replace(nextPath && nextPath.startsWith("/") ? nextPath : "/my/account");
+      return;
     } catch {
       setError("Network error. Please try again.");
     } finally {
@@ -225,5 +231,13 @@ export default function SignInPage() {
         </p>
       </div>
     </AuthShell>
+  );
+}
+
+export default function SignInPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#f5f3ef]" />}>
+      <SignInContent />
+    </Suspense>
   );
 }

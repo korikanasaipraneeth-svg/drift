@@ -11,6 +11,11 @@ export class AppError extends Error {
 
 export function checkRateLimit(key, limit = 20, windowMs = 60_000) {
   const now = Date.now();
+  if (rateLimitStore.size > 1000) {
+    for (const [k, v] of rateLimitStore.entries()) {
+      if (now > v.resetAt) rateLimitStore.delete(k);
+    }
+  }
   const entry = rateLimitStore.get(key) || { count: 0, resetAt: now + windowMs };
   if (now > entry.resetAt) {
     entry.count = 0;
@@ -28,6 +33,9 @@ export function withApiHandler(handler) {
     try {
       return await handler(request, context);
     } catch (err) {
+      if (err?.digest === "DYNAMIC_SERVER_USAGE") {
+        throw err;
+      }
       if (err instanceof AppError) {
         return NextResponse.json({ error: err.message }, { status: err.statusCode });
       }

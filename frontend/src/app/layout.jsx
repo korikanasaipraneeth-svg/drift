@@ -2,6 +2,7 @@ import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import SmoothScrollProvider from "@/lib/lenis";
 import Preloader from "@/components/layout/Preloader";
+import { StorefrontProvider } from "@/context/StorefrontContext";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -25,7 +26,9 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
       <body className="bg-offwhite font-sans text-ink antialiased">
         <Preloader />
-        <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        <StorefrontProvider>
+          <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        </StorefrontProvider>
       </body>
     </html>
   );

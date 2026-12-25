@@ -9,7 +9,7 @@ export const POST = withApiHandler(async (request) => {
 
   const body = await request.json();
   const input = validateRegisterInput(body);
-  const user = registerUser(input);
+  const user = await registerUser(input);
 
   return NextResponse.json({ user }, { status: 201 });
 });
