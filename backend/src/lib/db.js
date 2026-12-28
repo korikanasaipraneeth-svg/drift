@@ -1,9 +1,11 @@
 import fs from "fs";
 import path from "path";
 
-const DB_PATH = fs.existsSync(path.join(process.cwd(), "database"))
-  ? path.join(process.cwd(), "database", "db.json")
-  : path.resolve(process.cwd(), "..", "database", "db.json");
+const DB_PATH = process.env.VERCEL
+  ? path.join("/tmp", "database", "db.json")
+  : fs.existsSync(path.join(process.cwd(), "database"))
+    ? path.join(process.cwd(), "database", "db.json")
+    : path.resolve(process.cwd(), "..", "database", "db.json");
 
 export const DEFAULT_DB = {
   users: [],
