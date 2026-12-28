@@ -21,6 +21,20 @@ export const POST = withApiHandler(async (request) => {
   const product = (db.products || []).find((p) => p.id === body.productId);
   if (!product) throw new AppError("Product not found", 404, "PRODUCT_NOT_FOUND");
 
+  const existing = (db.reviews || []).find(
+    (r) => r.productId === product.id && r.customerId === user.id
+  );
+  if (existing) {
+    throw new AppError("You have already reviewed this product", 409, "DUPLICATE_REVIEW");
+  }
+
+  const hasVerifiedPurchase = (db.orders || []).some(
+    (o) =>
+      o.customerId === user.id &&
+      o.status !== "cancelled" &&
+      (o.items || []).some((i) => i.productId === product.id)
+  );
+
   const review = {
     id: `rev-${Date.now()}`,
     productId: product.id,
@@ -28,7 +42,9 @@ export const POST = withApiHandler(async (request) => {
     customerId: user.id,
     customerName: user.name,
     rating: Math.min(5, Math.max(1, Number(body.rating))),
-    comment: body.comment.trim(),
+    comment: String(body.comment).trim(),
+    isVerified: hasVerifiedPurchase,
+    status: "published",
     createdAt: new Date().toISOString(),
   };
   if (!db.reviews) db.reviews = [];
