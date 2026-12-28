@@ -1,17 +1,19 @@
 import crypto from "crypto";
+import { promisify } from "util";
 import { cookies } from "next/headers";
 
+const scryptAsync = promisify(crypto.scrypt);
 const SESSION_COOKIE = "cw_session";
-const DEV_FALLBACK_SECRET = "craft-world-dev-secret-change-in-prod";
+const EPHEMERAL_DEV_SECRET = crypto.randomBytes(32).toString("hex");
 
 function getSessionSecret() {
-  if (process.env.SESSION_SECRET) {
+  if (process.env.SESSION_SECRET && process.env.SESSION_SECRET.length >= 16) {
     return process.env.SESSION_SECRET;
   }
   if (process.env.NODE_ENV === "production") {
-    console.warn("[Security] SESSION_SECRET is not set; using fallback secret. Set SESSION_SECRET in production.");
+    console.warn("[Security] SESSION_SECRET is not set or too short; using ephemeral secret for this process.");
   }
-  return DEV_FALLBACK_SECRET;
+  return EPHEMERAL_DEV_SECRET;
 }
 
 export function hashPassword(password) {
@@ -20,11 +22,26 @@ export function hashPassword(password) {
   return `${salt}:${derived}`;
 }
 
+export async function hashPasswordAsync(password) {
+  const salt = crypto.randomBytes(16).toString("hex");
+  const derived = (await scryptAsync(password, salt, 64)).toString("hex");
+  return `${salt}:${derived}`;
+}
+
 export function verifyPassword(password, storedHash) {
   if (!storedHash || !storedHash.includes(":")) return false;
   const [salt, key] = storedHash.split(":");
   const keyBuf = Buffer.from(key, "hex");
   const derivedBuf = crypto.scryptSync(password, salt, 64);
+  if (keyBuf.length !== derivedBuf.length) return false;
+  return crypto.timingSafeEqual(keyBuf, derivedBuf);
+}
+
+export async function verifyPasswordAsync(password, storedHash) {
+  if (!storedHash || !storedHash.includes(":")) return false;
+  const [salt, key] = storedHash.split(":");
+  const keyBuf = Buffer.from(key, "hex");
+  const derivedBuf = await scryptAsync(password, salt, 64);
   if (keyBuf.length !== derivedBuf.length) return false;
   return crypto.timingSafeEqual(keyBuf, derivedBuf);
 }
@@ -63,7 +80,7 @@ export function setSessionCookie(user) {
   cookies().set(SESSION_COOKIE, token, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: process.env.NODE_ENV === "production" && process.env.COOKIE_SECURE !== "false",
     path: "/",
     maxAge: 7 * 24 * 60 * 60,
   });

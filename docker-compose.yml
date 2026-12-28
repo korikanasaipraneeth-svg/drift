@@ -16,11 +16,54 @@ services:
       - NODE_ENV=production
       - PORT=3000
       - MONGODB_URI=mongodb://mongo:27017/drift
+      - REDIS_URL=redis://redis:6379
     depends_on:
       mongo:
         condition: service_healthy
+      redis:
+        condition: service_healthy
     volumes:
       - ./database:/app/database
+    networks:
+      - drift-network
+
+  # ----------------------------------------------------------------------------
+  # Nginx Reverse Proxy & Load Balancer
+  # ----------------------------------------------------------------------------
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: drift-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      app:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    networks:
+      - drift-network
+
+  # ----------------------------------------------------------------------------
+  # Redis Cache
+  # ----------------------------------------------------------------------------
+  redis:
+    image: redis:7-alpine
+    container_name: drift-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
     networks:
       - drift-network
 
@@ -46,6 +89,8 @@ services:
 
 volumes:
   mongo-data:
+    driver: local
+  redis-data:
     driver: local
 
 networks:

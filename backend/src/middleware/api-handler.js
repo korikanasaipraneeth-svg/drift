@@ -30,8 +30,17 @@ export function checkRateLimit(key, limit = 20, windowMs = 60_000) {
 
 export function withApiHandler(handler) {
   return async (request, context) => {
+    const start = Date.now();
     try {
-      return await handler(request, context);
+      const response = await handler(request, context);
+      const durationMs = Date.now() - start;
+      if (response && response.headers) {
+        response.headers.set("X-Response-Time", `${durationMs}ms`);
+      }
+      if (durationMs > 250) {
+        console.warn(`[Slow API] ${request?.method || "GET"} ${request?.url || ""} took ${durationMs}ms`);
+      }
+      return response;
     } catch (err) {
       if (err?.digest === "DYNAMIC_SERVER_USAGE") {
         throw err;

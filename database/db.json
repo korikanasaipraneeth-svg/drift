@@ -109,9 +109,75 @@
       "phone": "+1 (555) 234-8910",
       "status": "active",
       "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "usr-demo-1",
+      "name": "Alex Morgan",
+      "email": "alex@example.test",
+      "phone": "+1 (555) 101-2020",
+      "role": "customer",
+      "passwordHash": "cb10d365e95758fa3f0bb19bdfe1166c:7fed522008e46ed2c1be3f3fc7c8f1e54f5c2c86dbab9990bad61670f431809e613eaa1fd715f401b34c75cd8cbec421a3fa75c72a6404927bd15fdde7509eb4",
+      "status": "active",
+      "createdAt": "2026-03-05T10:00:00.000Z"
+    },
+    {
+      "id": "usr-demo-2",
+      "name": "Sophia Williams",
+      "email": "sophia@example.test",
+      "phone": "+1 (555) 202-3030",
+      "role": "customer",
+      "passwordHash": "cb10d365e95758fa3f0bb19bdfe1166c:7fed522008e46ed2c1be3f3fc7c8f1e54f5c2c86dbab9990bad61670f431809e613eaa1fd715f401b34c75cd8cbec421a3fa75c72a6404927bd15fdde7509eb4",
+      "status": "active",
+      "createdAt": "2026-03-05T10:00:00.000Z"
+    },
+    {
+      "id": "usr-demo-3",
+      "name": "Ethan Carter",
+      "email": "ethan@example.test",
+      "phone": "+1 (555) 303-4040",
+      "role": "customer",
+      "passwordHash": "cb10d365e95758fa3f0bb19bdfe1166c:7fed522008e46ed2c1be3f3fc7c8f1e54f5c2c86dbab9990bad61670f431809e613eaa1fd715f401b34c75cd8cbec421a3fa75c72a6404927bd15fdde7509eb4",
+      "status": "active",
+      "createdAt": "2026-03-05T10:00:00.000Z"
+    },
+    {
+      "id": "usr-demo-4",
+      "name": "Olivia Brown",
+      "email": "olivia@example.test",
+      "phone": "+1 (555) 404-5050",
+      "role": "customer",
+      "passwordHash": "cb10d365e95758fa3f0bb19bdfe1166c:7fed522008e46ed2c1be3f3fc7c8f1e54f5c2c86dbab9990bad61670f431809e613eaa1fd715f401b34c75cd8cbec421a3fa75c72a6404927bd15fdde7509eb4",
+      "status": "active",
+      "createdAt": "2026-03-05T10:00:00.000Z"
+    },
+    {
+      "id": "usr-demo-5",
+      "name": "Noah Wilson",
+      "email": "noah@example.test",
+      "phone": "+1 (555) 505-6060",
+      "role": "customer",
+      "passwordHash": "cb10d365e95758fa3f0bb19bdfe1166c:7fed522008e46ed2c1be3f3fc7c8f1e54f5c2c86dbab9990bad61670f431809e613eaa1fd715f401b34c75cd8cbec421a3fa75c72a6404927bd15fdde7509eb4",
+      "status": "active",
+      "createdAt": "2026-03-05T10:00:00.000Z"
     }
   ],
-  "carts": {},
+  "carts": {
+    "user:usr-cust-1": {
+      "items": [
+        {
+          "id": "ci-1798439321029-xekp",
+          "productId": "prod-201",
+          "variant": {
+            "color": "Obsidian Black",
+            "size": "XS"
+          },
+          "quantity": 2
+        }
+      ],
+      "savedForLater": [],
+      "deliveryMethod": "standard"
+    }
+  },
   "orders": [
     {
       "id": "ORD-2026-1001",
@@ -219,6 +285,366 @@
       },
       "createdAt": "2026-12-23T18:30:00.000Z",
       "updatedAt": "2026-12-23T18:30:00.000Z"
+    },
+    {
+      "id": "ORD-DEMO-1001",
+      "reference": "ORD-DEMO-1001",
+      "userId": "usr-demo-1",
+      "customerName": "Alex Morgan",
+      "customerEmail": "alex@example.test",
+      "items": [
+        {
+          "productId": "prod-103",
+          "name": "Obsidian Technical Trench Coat",
+          "sku": "DRF-M-OUT-103",
+          "quantity": 1,
+          "price": 265
+        }
+      ],
+      "subtotal": 265,
+      "tax": 22.53,
+      "shipping": 0,
+      "total": 287.52,
+      "status": "confirmed",
+      "paymentStatus": "paid",
+      "deliveryStatus": "pending",
+      "createdAt": "2026-03-11T12:00:00.000Z"
+    },
+    {
+      "id": "ORD-DEMO-1002",
+      "reference": "ORD-DEMO-1002",
+      "userId": "usr-demo-2",
+      "customerName": "Sophia Williams",
+      "customerEmail": "sophia@example.test",
+      "items": [
+        {
+          "productId": "prod-201",
+          "name": "DRIFT Pro Smartphone 16",
+          "sku": "DRF-201",
+          "quantity": 1,
+          "price": 899
+        }
+      ],
+      "subtotal": 899,
+      "tax": 76.42,
+      "shipping": 0,
+      "total": 975.41,
+      "status": "processing",
+      "paymentStatus": "paid",
+      "deliveryStatus": "pending",
+      "createdAt": "2026-03-12T12:00:00.000Z"
+    },
+    {
+      "id": "ORD-DEMO-1003",
+      "reference": "ORD-DEMO-1003",
+      "userId": "usr-demo-3",
+      "customerName": "Ethan Carter",
+      "customerEmail": "ethan@example.test",
+      "items": [
+        {
+          "productId": "prod-203",
+          "name": "Studio ANC Wireless Headphones",
+          "sku": "DRF-203",
+          "quantity": 1,
+          "price": 349
+        }
+      ],
+      "subtotal": 349,
+      "tax": 29.67,
+      "shipping": 0,
+      "total": 378.66,
+      "status": "shipped",
+      "paymentStatus": "paid",
+      "deliveryStatus": "in_transit",
+      "createdAt": "2026-03-13T12:00:00.000Z"
+    },
+    {
+      "id": "ORD-DEMO-1004",
+      "reference": "ORD-DEMO-1004",
+      "userId": "usr-demo-4",
+      "customerName": "Olivia Brown",
+      "customerEmail": "olivia@example.test",
+      "items": [
+        {
+          "productId": "prod-205",
+          "name": "Pulse Bluetooth Speaker",
+          "sku": "DRF-205",
+          "quantity": 1,
+          "price": 129
+        }
+      ],
+      "subtotal": 129,
+      "tax": 10.97,
+      "shipping": 0,
+      "total": 139.97,
+      "status": "delivered",
+      "paymentStatus": "paid",
+      "deliveryStatus": "delivered",
+      "createdAt": "2026-03-14T12:00:00.000Z"
+    },
+    {
+      "id": "ORD-DEMO-1005",
+      "reference": "ORD-DEMO-1005",
+      "userId": "usr-demo-5",
+      "customerName": "Noah Wilson",
+      "customerEmail": "noah@example.test",
+      "items": [
+        {
+          "productId": "prod-207",
+          "name": "Precision Wireless Mouse",
+          "sku": "DRF-207",
+          "quantity": 1,
+          "price": 84
+        }
+      ],
+      "subtotal": 84,
+      "tax": 7.14,
+      "shipping": 0,
+      "total": 91.14,
+      "status": "cancelled",
+      "paymentStatus": "refunded",
+      "deliveryStatus": "pending",
+      "createdAt": "2026-03-15T12:00:00.000Z"
+    },
+    {
+      "id": "ORD-DEMO-1006",
+      "reference": "ORD-DEMO-1006",
+      "userId": "usr-demo-1",
+      "customerName": "Alex Morgan",
+      "customerEmail": "alex@example.test",
+      "items": [
+        {
+          "productId": "prod-209",
+          "name": "Classic Organic Cotton Tee",
+          "sku": "DRF-209",
+          "quantity": 1,
+          "price": 38
+        }
+      ],
+      "subtotal": 38,
+      "tax": 3.23,
+      "shipping": 0,
+      "total": 41.23,
+      "status": "confirmed",
+      "paymentStatus": "paid",
+      "deliveryStatus": "pending",
+      "createdAt": "2026-03-16T12:00:00.000Z"
+    },
+    {
+      "id": "ORD-DEMO-1007",
+      "reference": "ORD-DEMO-1007",
+      "userId": "usr-demo-2",
+      "customerName": "Sophia Williams",
+      "customerEmail": "sophia@example.test",
+      "items": [
+        {
+          "productId": "prod-211",
+          "name": "Selvedge Denim Jeans",
+          "sku": "DRF-211",
+          "quantity": 1,
+          "price": 118
+        }
+      ],
+      "subtotal": 118,
+      "tax": 10.03,
+      "shipping": 0,
+      "total": 128.03,
+      "status": "processing",
+      "paymentStatus": "paid",
+      "deliveryStatus": "pending",
+      "createdAt": "2026-03-17T12:00:00.000Z"
+    },
+    {
+      "id": "ORD-DEMO-1008",
+      "reference": "ORD-DEMO-1008",
+      "userId": "usr-demo-3",
+      "customerName": "Ethan Carter",
+      "customerEmail": "ethan@example.test",
+      "items": [
+        {
+          "productId": "prod-213",
+          "name": "Linen Summer Midi Dress",
+          "sku": "DRF-213",
+          "quantity": 1,
+          "price": 115
+        }
+      ],
+      "subtotal": 115,
+      "tax": 9.78,
+      "shipping": 0,
+      "total": 124.77,
+      "status": "shipped",
+      "paymentStatus": "paid",
+      "deliveryStatus": "in_transit",
+      "createdAt": "2026-03-18T12:00:00.000Z"
+    },
+    {
+      "id": "ORD-DEMO-1009",
+      "reference": "ORD-DEMO-1009",
+      "userId": "usr-demo-4",
+      "customerName": "Olivia Brown",
+      "customerEmail": "olivia@example.test",
+      "items": [
+        {
+          "productId": "prod-215",
+          "name": "Velocity Running Sneakers",
+          "sku": "DRF-215",
+          "quantity": 1,
+          "price": 139
+        }
+      ],
+      "subtotal": 139,
+      "tax": 11.82,
+      "shipping": 0,
+      "total": 150.81,
+      "status": "delivered",
+      "paymentStatus": "paid",
+      "deliveryStatus": "delivered",
+      "createdAt": "2026-03-19T12:00:00.000Z"
+    },
+    {
+      "id": "ORD-DEMO-1010",
+      "reference": "ORD-DEMO-1010",
+      "userId": "usr-demo-5",
+      "customerName": "Noah Wilson",
+      "customerEmail": "noah@example.test",
+      "items": [
+        {
+          "productId": "prod-217",
+          "name": "Full-Grain Leather Derby",
+          "sku": "DRF-217",
+          "quantity": 1,
+          "price": 189
+        }
+      ],
+      "subtotal": 189,
+      "tax": 16.07,
+      "shipping": 0,
+      "total": 205.06,
+      "status": "cancelled",
+      "paymentStatus": "refunded",
+      "deliveryStatus": "pending",
+      "createdAt": "2026-03-20T12:00:00.000Z"
+    },
+    {
+      "id": "ORD-DEMO-1011",
+      "reference": "ORD-DEMO-1011",
+      "userId": "usr-demo-1",
+      "customerName": "Alex Morgan",
+      "customerEmail": "alex@example.test",
+      "items": [
+        {
+          "productId": "prod-219",
+          "name": "Matte Brass Table Lamp",
+          "sku": "DRF-219",
+          "quantity": 1,
+          "price": 98
+        }
+      ],
+      "subtotal": 98,
+      "tax": 8.33,
+      "shipping": 0,
+      "total": 106.33,
+      "status": "confirmed",
+      "paymentStatus": "paid",
+      "deliveryStatus": "pending",
+      "createdAt": "2026-03-21T12:00:00.000Z"
+    },
+    {
+      "id": "ORD-DEMO-1012",
+      "reference": "ORD-DEMO-1012",
+      "userId": "usr-demo-2",
+      "customerName": "Sophia Williams",
+      "customerEmail": "sophia@example.test",
+      "items": [
+        {
+          "productId": "prod-221",
+          "name": "400TC Egyptian Cotton Bedsheet",
+          "sku": "DRF-221",
+          "quantity": 1,
+          "price": 128
+        }
+      ],
+      "subtotal": 128,
+      "tax": 10.88,
+      "shipping": 0,
+      "total": 138.88,
+      "status": "processing",
+      "paymentStatus": "paid",
+      "deliveryStatus": "pending",
+      "createdAt": "2026-03-22T12:00:00.000Z"
+    },
+    {
+      "id": "ORD-DEMO-1013",
+      "reference": "ORD-DEMO-1013",
+      "userId": "usr-demo-3",
+      "customerName": "Ethan Carter",
+      "customerEmail": "ethan@example.test",
+      "items": [
+        {
+          "productId": "prod-223",
+          "name": "Modular Kitchen Storage Set",
+          "sku": "DRF-223",
+          "quantity": 1,
+          "price": 72
+        }
+      ],
+      "subtotal": 72,
+      "tax": 6.12,
+      "shipping": 0,
+      "total": 78.12,
+      "status": "shipped",
+      "paymentStatus": "paid",
+      "deliveryStatus": "in_transit",
+      "createdAt": "2026-03-23T12:00:00.000Z"
+    },
+    {
+      "id": "ORD-DEMO-1014",
+      "reference": "ORD-DEMO-1014",
+      "userId": "usr-demo-4",
+      "customerName": "Olivia Brown",
+      "customerEmail": "olivia@example.test",
+      "items": [
+        {
+          "productId": "prod-225",
+          "name": "Hydrating Ceramide Moisturizer",
+          "sku": "DRF-225",
+          "quantity": 1,
+          "price": 42
+        }
+      ],
+      "subtotal": 42,
+      "tax": 3.57,
+      "shipping": 0,
+      "total": 45.57,
+      "status": "delivered",
+      "paymentStatus": "paid",
+      "deliveryStatus": "delivered",
+      "createdAt": "2026-03-24T12:00:00.000Z"
+    },
+    {
+      "id": "ORD-DEMO-1015",
+      "reference": "ORD-DEMO-1015",
+      "userId": "usr-demo-5",
+      "customerName": "Noah Wilson",
+      "customerEmail": "noah@example.test",
+      "items": [
+        {
+          "productId": "prod-227",
+          "name": "Noir Cedar Eau de Parfum",
+          "sku": "DRF-227",
+          "quantity": 1,
+          "price": 115
+        }
+      ],
+      "subtotal": 115,
+      "tax": 9.78,
+      "shipping": 0,
+      "total": 124.77,
+      "status": "cancelled",
+      "paymentStatus": "refunded",
+      "deliveryStatus": "pending",
+      "createdAt": "2026-03-25T12:00:00.000Z"
     }
   ],
   "newsletter": [],
@@ -314,6 +740,2636 @@
       "description": "500gsm organic French terry hoodie with dropped shoulders.",
       "seoTitle": "Ivory Heavyweight Hoodie | DRIFT",
       "createdAt": "2026-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "prod-201",
+      "sku": "DRF-201",
+      "slug": "drift-pro-smartphone-16",
+      "barcode": "8901234201",
+      "name": "DRIFT Pro Smartphone 16",
+      "categoryId": "cat-7",
+      "category": "Smartphones",
+      "brand": "DRIFT Tech",
+      "regularPrice": 999,
+      "salePrice": 899,
+      "discountPercent": 10,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 15,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": true,
+      "newArrival": false,
+      "bestSeller": true,
+      "rating": 4.2,
+      "reviewCount": 12,
+      "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "DRIFT Pro Smartphone 16 crafted by DRIFT Tech with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-202",
+      "sku": "DRF-202",
+      "slug": "galaxy-apex-s25",
+      "barcode": "8901234202",
+      "name": "Galaxy Apex S25",
+      "categoryId": "cat-7",
+      "category": "Smartphones",
+      "brand": "Samsung",
+      "regularPrice": 949,
+      "salePrice": 879,
+      "discountPercent": 7,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 16,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": true,
+      "newArrival": false,
+      "bestSeller": false,
+      "rating": 4.3,
+      "reviewCount": 15,
+      "image": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Galaxy Apex S25 crafted by Samsung with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-203",
+      "sku": "DRF-203",
+      "slug": "studio-anc-wireless-headphones",
+      "barcode": "8901234203",
+      "name": "Studio ANC Wireless Headphones",
+      "categoryId": "cat-6",
+      "category": "Electronics",
+      "brand": "Sony",
+      "regularPrice": 399,
+      "salePrice": 349,
+      "discountPercent": 13,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 17,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": true,
+      "newArrival": false,
+      "bestSeller": false,
+      "rating": 4.4,
+      "reviewCount": 18,
+      "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Studio ANC Wireless Headphones crafted by Sony with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-204",
+      "sku": "DRF-204",
+      "slug": "acoustic-pods-pro",
+      "barcode": "8901234204",
+      "name": "Acoustic Pods Pro",
+      "categoryId": "cat-6",
+      "category": "Electronics",
+      "brand": "DRIFT Audio",
+      "regularPrice": 249,
+      "salePrice": 219,
+      "discountPercent": 12,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 18,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": true,
+      "newArrival": false,
+      "bestSeller": true,
+      "rating": 4.5,
+      "reviewCount": 21,
+      "image": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Acoustic Pods Pro crafted by DRIFT Audio with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-205",
+      "sku": "DRF-205",
+      "slug": "pulse-bluetooth-speaker",
+      "barcode": "8901234205",
+      "name": "Pulse Bluetooth Speaker",
+      "categoryId": "cat-6",
+      "category": "Electronics",
+      "brand": "JBL",
+      "regularPrice": 149,
+      "salePrice": 129,
+      "discountPercent": 13,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 19,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": true,
+      "newArrival": false,
+      "bestSeller": false,
+      "rating": 4.6,
+      "reviewCount": 24,
+      "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Pulse Bluetooth Speaker crafted by JBL with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-206",
+      "sku": "DRF-206",
+      "slug": "ultrabook-pro-14",
+      "barcode": "8901234206",
+      "name": "Ultrabook Pro 14",
+      "categoryId": "cat-8",
+      "category": "Laptops",
+      "brand": "Dell",
+      "regularPrice": 1299,
+      "salePrice": 1149,
+      "discountPercent": 12,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 20,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": true,
+      "newArrival": false,
+      "bestSeller": false,
+      "rating": 4.7,
+      "reviewCount": 27,
+      "image": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Ultrabook Pro 14 crafted by Dell with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-207",
+      "sku": "DRF-207",
+      "slug": "precision-wireless-mouse",
+      "barcode": "8901234207",
+      "name": "Precision Wireless Mouse",
+      "categoryId": "cat-6",
+      "category": "Electronics",
+      "brand": "Logitech",
+      "regularPrice": 99,
+      "salePrice": 84,
+      "discountPercent": 15,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 21,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": true,
+      "newArrival": false,
+      "bestSeller": true,
+      "rating": 4.8,
+      "reviewCount": 30,
+      "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Precision Wireless Mouse crafted by Logitech with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-208",
+      "sku": "DRF-208",
+      "slug": "vision-4k-oled-display",
+      "barcode": "8901234208",
+      "name": "Vision 4K OLED Display",
+      "categoryId": "cat-6",
+      "category": "Electronics",
+      "brand": "Samsung",
+      "regularPrice": 1499,
+      "salePrice": 1349,
+      "discountPercent": 10,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 22,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": true,
+      "newArrival": false,
+      "bestSeller": false,
+      "rating": 4.9,
+      "reviewCount": 33,
+      "image": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Vision 4K OLED Display crafted by Samsung with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-209",
+      "sku": "DRF-209",
+      "slug": "classic-organic-cotton-tee",
+      "barcode": "8901234209",
+      "name": "Classic Organic Cotton Tee",
+      "categoryId": "cat-2",
+      "category": "Men's",
+      "brand": "DRIFT Atelier",
+      "regularPrice": 45,
+      "salePrice": 38,
+      "discountPercent": 16,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 23,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": false,
+      "bestSeller": false,
+      "rating": 4.2,
+      "reviewCount": 36,
+      "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Classic Organic Cotton Tee crafted by DRIFT Atelier with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-210",
+      "sku": "DRF-210",
+      "slug": "heavyweight-oversized-hoodie",
+      "barcode": "8901234210",
+      "name": "Heavyweight Oversized Hoodie",
+      "categoryId": "cat-3",
+      "category": "Sweatshirts",
+      "brand": "DRIFT Atelier",
+      "regularPrice": 110,
+      "salePrice": 95,
+      "discountPercent": 14,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 24,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": false,
+      "bestSeller": true,
+      "rating": 4.3,
+      "reviewCount": 39,
+      "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Heavyweight Oversized Hoodie crafted by DRIFT Atelier with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-211",
+      "sku": "DRF-211",
+      "slug": "selvedge-denim-jeans",
+      "barcode": "8901234211",
+      "name": "Selvedge Denim Jeans",
+      "categoryId": "cat-4",
+      "category": "Trousers",
+      "brand": "DRIFT Atelier",
+      "regularPrice": 140,
+      "salePrice": 118,
+      "discountPercent": 16,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 25,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": false,
+      "bestSeller": false,
+      "rating": 4.4,
+      "reviewCount": 42,
+      "image": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Selvedge Denim Jeans crafted by DRIFT Atelier with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-212",
+      "sku": "DRF-212",
+      "slug": "tailored-poplin-office-shirt",
+      "barcode": "8901234212",
+      "name": "Tailored Poplin Office Shirt",
+      "categoryId": "cat-2",
+      "category": "Men's",
+      "brand": "DRIFT Atelier",
+      "regularPrice": 95,
+      "salePrice": 82,
+      "discountPercent": 14,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 26,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": false,
+      "bestSeller": false,
+      "rating": 4.5,
+      "reviewCount": 45,
+      "image": "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Tailored Poplin Office Shirt crafted by DRIFT Atelier with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-213",
+      "sku": "DRF-213",
+      "slug": "linen-summer-midi-dress",
+      "barcode": "8901234213",
+      "name": "Linen Summer Midi Dress",
+      "categoryId": "cat-1",
+      "category": "Women's",
+      "brand": "DRIFT Atelier",
+      "regularPrice": 135,
+      "salePrice": 115,
+      "discountPercent": 15,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 27,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": false,
+      "bestSeller": true,
+      "rating": 4.6,
+      "reviewCount": 48,
+      "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Linen Summer Midi Dress crafted by DRIFT Atelier with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-214",
+      "sku": "DRF-214",
+      "slug": "architectural-wool-overcoat",
+      "barcode": "8901234214",
+      "name": "Architectural Wool Overcoat",
+      "categoryId": "cat-5",
+      "category": "Outerwear",
+      "brand": "DRIFT Atelier",
+      "regularPrice": 320,
+      "salePrice": 279,
+      "discountPercent": 13,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 28,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": false,
+      "bestSeller": false,
+      "rating": 4.7,
+      "reviewCount": 51,
+      "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Architectural Wool Overcoat crafted by DRIFT Atelier with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-215",
+      "sku": "DRF-215",
+      "slug": "velocity-running-sneakers",
+      "barcode": "8901234215",
+      "name": "Velocity Running Sneakers",
+      "categoryId": "cat-9",
+      "category": "Footwear",
+      "brand": "DRIFT Footwear",
+      "regularPrice": 160,
+      "salePrice": 139,
+      "discountPercent": 13,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 29,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": false,
+      "bestSeller": false,
+      "rating": 4.8,
+      "reviewCount": 54,
+      "image": "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Velocity Running Sneakers crafted by DRIFT Footwear with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-216",
+      "sku": "DRF-216",
+      "slug": "minimalist-white-court-shoes",
+      "barcode": "8901234216",
+      "name": "Minimalist White Court Shoes",
+      "categoryId": "cat-9",
+      "category": "Footwear",
+      "brand": "DRIFT Footwear",
+      "regularPrice": 130,
+      "salePrice": 110,
+      "discountPercent": 15,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 30,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": false,
+      "bestSeller": true,
+      "rating": 4.9,
+      "reviewCount": 57,
+      "image": "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Minimalist White Court Shoes crafted by DRIFT Footwear with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-217",
+      "sku": "DRF-217",
+      "slug": "full-grain-leather-derby",
+      "barcode": "8901234217",
+      "name": "Full-Grain Leather Derby",
+      "categoryId": "cat-9",
+      "category": "Footwear",
+      "brand": "DRIFT Footwear",
+      "regularPrice": 220,
+      "salePrice": 189,
+      "discountPercent": 14,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 31,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": false,
+      "bestSeller": false,
+      "rating": 4.2,
+      "reviewCount": 60,
+      "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Full-Grain Leather Derby crafted by DRIFT Footwear with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-218",
+      "sku": "DRF-218",
+      "slug": "aero-training-sneakers",
+      "barcode": "8901234218",
+      "name": "Aero Training Sneakers",
+      "categoryId": "cat-9",
+      "category": "Footwear",
+      "brand": "DRIFT Footwear",
+      "regularPrice": 145,
+      "salePrice": 125,
+      "discountPercent": 14,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 32,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": false,
+      "bestSeller": false,
+      "rating": 4.3,
+      "reviewCount": 63,
+      "image": "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Aero Training Sneakers crafted by DRIFT Footwear with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-219",
+      "sku": "DRF-219",
+      "slug": "matte-brass-table-lamp",
+      "barcode": "8901234219",
+      "name": "Matte Brass Table Lamp",
+      "categoryId": "cat-10",
+      "category": "Home & Living",
+      "brand": "DRIFT Living",
+      "regularPrice": 120,
+      "salePrice": 98,
+      "discountPercent": 18,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 33,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": false,
+      "bestSeller": true,
+      "rating": 4.4,
+      "reviewCount": 66,
+      "image": "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1580480055273-228ff5388ef8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Matte Brass Table Lamp crafted by DRIFT Living with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-220",
+      "sku": "DRF-220",
+      "slug": "ergonomic-mesh-office-chair",
+      "barcode": "8901234220",
+      "name": "Ergonomic Mesh Office Chair",
+      "categoryId": "cat-10",
+      "category": "Home & Living",
+      "brand": "DRIFT Living",
+      "regularPrice": 380,
+      "salePrice": 329,
+      "discountPercent": 13,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 34,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": false,
+      "bestSeller": false,
+      "rating": 4.5,
+      "reviewCount": 69,
+      "image": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1580480055273-228ff5388ef8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Ergonomic Mesh Office Chair crafted by DRIFT Living with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-221",
+      "sku": "DRF-221",
+      "slug": "400tc-egyptian-cotton-bedsheet",
+      "barcode": "8901234221",
+      "name": "400TC Egyptian Cotton Bedsheet",
+      "categoryId": "cat-10",
+      "category": "Home & Living",
+      "brand": "DRIFT Living",
+      "regularPrice": 150,
+      "salePrice": 128,
+      "discountPercent": 15,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 35,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": false,
+      "bestSeller": false,
+      "rating": 4.6,
+      "reviewCount": 72,
+      "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1580480055273-228ff5388ef8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "400TC Egyptian Cotton Bedsheet crafted by DRIFT Living with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-222",
+      "sku": "DRF-222",
+      "slug": "minimalist-steel-wall-clock",
+      "barcode": "8901234222",
+      "name": "Minimalist Steel Wall Clock",
+      "categoryId": "cat-10",
+      "category": "Home & Living",
+      "brand": "DRIFT Living",
+      "regularPrice": 75,
+      "salePrice": 62,
+      "discountPercent": 17,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 36,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": false,
+      "bestSeller": true,
+      "rating": 4.7,
+      "reviewCount": 75,
+      "image": "https://images.unsplash.com/photo-1580480055273-228ff5388ef8?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1580480055273-228ff5388ef8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Minimalist Steel Wall Clock crafted by DRIFT Living with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-223",
+      "sku": "DRF-223",
+      "slug": "modular-kitchen-storage-set",
+      "barcode": "8901234223",
+      "name": "Modular Kitchen Storage Set",
+      "categoryId": "cat-10",
+      "category": "Home & Living",
+      "brand": "DRIFT Living",
+      "regularPrice": 85,
+      "salePrice": 72,
+      "discountPercent": 15,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 37,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": false,
+      "bestSeller": false,
+      "rating": 4.8,
+      "reviewCount": 78,
+      "image": "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1580480055273-228ff5388ef8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Modular Kitchen Storage Set crafted by DRIFT Living with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-224",
+      "sku": "DRF-224",
+      "slug": "barrier-repair-skincare-kit",
+      "barcode": "8901234224",
+      "name": "Barrier Repair Skincare Kit",
+      "categoryId": "cat-11",
+      "category": "Beauty & Personal Care",
+      "brand": "DRIFT Botanics",
+      "regularPrice": 95,
+      "salePrice": 79,
+      "discountPercent": 17,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 38,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": false,
+      "bestSeller": false,
+      "rating": 4.9,
+      "reviewCount": 81,
+      "image": "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Barrier Repair Skincare Kit crafted by DRIFT Botanics with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-225",
+      "sku": "DRF-225",
+      "slug": "hydrating-ceramide-moisturizer",
+      "barcode": "8901234225",
+      "name": "Hydrating Ceramide Moisturizer",
+      "categoryId": "cat-11",
+      "category": "Beauty & Personal Care",
+      "brand": "DRIFT Botanics",
+      "regularPrice": 48,
+      "salePrice": 42,
+      "discountPercent": 13,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 39,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": false,
+      "bestSeller": true,
+      "rating": 4.2,
+      "reviewCount": 84,
+      "image": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Hydrating Ceramide Moisturizer crafted by DRIFT Botanics with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-226",
+      "sku": "DRF-226",
+      "slug": "botanical-hair-care-duo",
+      "barcode": "8901234226",
+      "name": "Botanical Hair Care Duo",
+      "categoryId": "cat-11",
+      "category": "Beauty & Personal Care",
+      "brand": "DRIFT Botanics",
+      "regularPrice": 64,
+      "salePrice": 54,
+      "discountPercent": 16,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 40,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": false,
+      "bestSeller": false,
+      "rating": 4.3,
+      "reviewCount": 87,
+      "image": "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Botanical Hair Care Duo crafted by DRIFT Botanics with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-227",
+      "sku": "DRF-227",
+      "slug": "noir-cedar-eau-de-parfum",
+      "barcode": "8901234227",
+      "name": "Noir Cedar Eau de Parfum",
+      "categoryId": "cat-11",
+      "category": "Beauty & Personal Care",
+      "brand": "DRIFT Botanics",
+      "regularPrice": 135,
+      "salePrice": 115,
+      "discountPercent": 15,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 41,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": false,
+      "bestSeller": false,
+      "rating": 4.4,
+      "reviewCount": 90,
+      "image": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Noir Cedar Eau de Parfum crafted by DRIFT Botanics with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-228",
+      "sku": "DRF-228",
+      "slug": "chronograph-steel-watch",
+      "barcode": "8901234228",
+      "name": "Chronograph Steel Watch",
+      "categoryId": "cat-12",
+      "category": "Accessories",
+      "brand": "DRIFT Atelier",
+      "regularPrice": 280,
+      "salePrice": 245,
+      "discountPercent": 13,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 42,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": false,
+      "bestSeller": true,
+      "rating": 4.5,
+      "reviewCount": 93,
+      "image": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Chronograph Steel Watch crafted by DRIFT Atelier with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-229",
+      "sku": "DRF-229",
+      "slug": "full-grain-leather-tote",
+      "barcode": "8901234229",
+      "name": "Full-Grain Leather Tote",
+      "categoryId": "cat-12",
+      "category": "Accessories",
+      "brand": "DRIFT Atelier",
+      "regularPrice": 240,
+      "salePrice": 205,
+      "discountPercent": 15,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 43,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": false,
+      "bestSeller": false,
+      "rating": 4.6,
+      "reviewCount": 96,
+      "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Full-Grain Leather Tote crafted by DRIFT Atelier with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-230",
+      "sku": "DRF-230",
+      "slug": "polarized-acetate-sunglasses",
+      "barcode": "8901234230",
+      "name": "Polarized Acetate Sunglasses",
+      "categoryId": "cat-12",
+      "category": "Accessories",
+      "brand": "DRIFT Atelier",
+      "regularPrice": 155,
+      "salePrice": 132,
+      "discountPercent": 15,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 44,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": false,
+      "bestSeller": false,
+      "rating": 4.7,
+      "reviewCount": 99,
+      "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Polarized Acetate Sunglasses crafted by DRIFT Atelier with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-231",
+      "sku": "DRF-231",
+      "slug": "drift-pro-smartphone-16-edition-ii",
+      "barcode": "8901234231",
+      "name": "DRIFT Pro Smartphone 16 (Edition II)",
+      "categoryId": "cat-7",
+      "category": "Smartphones",
+      "brand": "DRIFT Tech",
+      "regularPrice": 999,
+      "salePrice": 899,
+      "discountPercent": 10,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 15,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": true,
+      "newArrival": true,
+      "bestSeller": true,
+      "rating": 4.2,
+      "reviewCount": 12,
+      "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "DRIFT Pro Smartphone 16 (Edition II) crafted by DRIFT Tech with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-232",
+      "sku": "DRF-232",
+      "slug": "galaxy-apex-s25-edition-ii",
+      "barcode": "8901234232",
+      "name": "Galaxy Apex S25 (Edition II)",
+      "categoryId": "cat-7",
+      "category": "Smartphones",
+      "brand": "Samsung",
+      "regularPrice": 949,
+      "salePrice": 879,
+      "discountPercent": 7,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 16,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": true,
+      "newArrival": true,
+      "bestSeller": false,
+      "rating": 4.3,
+      "reviewCount": 15,
+      "image": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Galaxy Apex S25 (Edition II) crafted by Samsung with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-233",
+      "sku": "DRF-233",
+      "slug": "studio-anc-wireless-headphones-edition-ii",
+      "barcode": "8901234233",
+      "name": "Studio ANC Wireless Headphones (Edition II)",
+      "categoryId": "cat-6",
+      "category": "Electronics",
+      "brand": "Sony",
+      "regularPrice": 399,
+      "salePrice": 349,
+      "discountPercent": 13,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 17,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": true,
+      "newArrival": true,
+      "bestSeller": false,
+      "rating": 4.4,
+      "reviewCount": 18,
+      "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Studio ANC Wireless Headphones (Edition II) crafted by Sony with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-234",
+      "sku": "DRF-234",
+      "slug": "acoustic-pods-pro-edition-ii",
+      "barcode": "8901234234",
+      "name": "Acoustic Pods Pro (Edition II)",
+      "categoryId": "cat-6",
+      "category": "Electronics",
+      "brand": "DRIFT Audio",
+      "regularPrice": 249,
+      "salePrice": 219,
+      "discountPercent": 12,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 18,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": true,
+      "newArrival": true,
+      "bestSeller": true,
+      "rating": 4.5,
+      "reviewCount": 21,
+      "image": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Acoustic Pods Pro (Edition II) crafted by DRIFT Audio with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-235",
+      "sku": "DRF-235",
+      "slug": "pulse-bluetooth-speaker-edition-ii",
+      "barcode": "8901234235",
+      "name": "Pulse Bluetooth Speaker (Edition II)",
+      "categoryId": "cat-6",
+      "category": "Electronics",
+      "brand": "JBL",
+      "regularPrice": 149,
+      "salePrice": 129,
+      "discountPercent": 13,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 19,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": true,
+      "newArrival": true,
+      "bestSeller": false,
+      "rating": 4.6,
+      "reviewCount": 24,
+      "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Pulse Bluetooth Speaker (Edition II) crafted by JBL with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-236",
+      "sku": "DRF-236",
+      "slug": "ultrabook-pro-14-edition-ii",
+      "barcode": "8901234236",
+      "name": "Ultrabook Pro 14 (Edition II)",
+      "categoryId": "cat-8",
+      "category": "Laptops",
+      "brand": "Dell",
+      "regularPrice": 1299,
+      "salePrice": 1149,
+      "discountPercent": 12,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 20,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": true,
+      "newArrival": true,
+      "bestSeller": false,
+      "rating": 4.7,
+      "reviewCount": 27,
+      "image": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Ultrabook Pro 14 (Edition II) crafted by Dell with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-237",
+      "sku": "DRF-237",
+      "slug": "precision-wireless-mouse-edition-ii",
+      "barcode": "8901234237",
+      "name": "Precision Wireless Mouse (Edition II)",
+      "categoryId": "cat-6",
+      "category": "Electronics",
+      "brand": "Logitech",
+      "regularPrice": 99,
+      "salePrice": 84,
+      "discountPercent": 15,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 21,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": true,
+      "newArrival": true,
+      "bestSeller": true,
+      "rating": 4.8,
+      "reviewCount": 30,
+      "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Precision Wireless Mouse (Edition II) crafted by Logitech with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-238",
+      "sku": "DRF-238",
+      "slug": "vision-4k-oled-display-edition-ii",
+      "barcode": "8901234238",
+      "name": "Vision 4K OLED Display (Edition II)",
+      "categoryId": "cat-6",
+      "category": "Electronics",
+      "brand": "Samsung",
+      "regularPrice": 1499,
+      "salePrice": 1349,
+      "discountPercent": 10,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 22,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": true,
+      "newArrival": true,
+      "bestSeller": false,
+      "rating": 4.9,
+      "reviewCount": 33,
+      "image": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Vision 4K OLED Display (Edition II) crafted by Samsung with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-239",
+      "sku": "DRF-239",
+      "slug": "classic-organic-cotton-tee-edition-ii",
+      "barcode": "8901234239",
+      "name": "Classic Organic Cotton Tee (Edition II)",
+      "categoryId": "cat-2",
+      "category": "Men's",
+      "brand": "DRIFT Atelier",
+      "regularPrice": 45,
+      "salePrice": 38,
+      "discountPercent": 16,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 23,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": true,
+      "bestSeller": false,
+      "rating": 4.2,
+      "reviewCount": 36,
+      "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Classic Organic Cotton Tee (Edition II) crafted by DRIFT Atelier with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-240",
+      "sku": "DRF-240",
+      "slug": "heavyweight-oversized-hoodie-edition-ii",
+      "barcode": "8901234240",
+      "name": "Heavyweight Oversized Hoodie (Edition II)",
+      "categoryId": "cat-3",
+      "category": "Sweatshirts",
+      "brand": "DRIFT Atelier",
+      "regularPrice": 110,
+      "salePrice": 95,
+      "discountPercent": 14,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 24,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": true,
+      "bestSeller": true,
+      "rating": 4.3,
+      "reviewCount": 39,
+      "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Heavyweight Oversized Hoodie (Edition II) crafted by DRIFT Atelier with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-241",
+      "sku": "DRF-241",
+      "slug": "selvedge-denim-jeans-edition-ii",
+      "barcode": "8901234241",
+      "name": "Selvedge Denim Jeans (Edition II)",
+      "categoryId": "cat-4",
+      "category": "Trousers",
+      "brand": "DRIFT Atelier",
+      "regularPrice": 140,
+      "salePrice": 118,
+      "discountPercent": 16,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 25,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": true,
+      "bestSeller": false,
+      "rating": 4.4,
+      "reviewCount": 42,
+      "image": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Selvedge Denim Jeans (Edition II) crafted by DRIFT Atelier with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-242",
+      "sku": "DRF-242",
+      "slug": "tailored-poplin-office-shirt-edition-ii",
+      "barcode": "8901234242",
+      "name": "Tailored Poplin Office Shirt (Edition II)",
+      "categoryId": "cat-2",
+      "category": "Men's",
+      "brand": "DRIFT Atelier",
+      "regularPrice": 95,
+      "salePrice": 82,
+      "discountPercent": 14,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 26,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": true,
+      "bestSeller": false,
+      "rating": 4.5,
+      "reviewCount": 45,
+      "image": "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Tailored Poplin Office Shirt (Edition II) crafted by DRIFT Atelier with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-243",
+      "sku": "DRF-243",
+      "slug": "linen-summer-midi-dress-edition-ii",
+      "barcode": "8901234243",
+      "name": "Linen Summer Midi Dress (Edition II)",
+      "categoryId": "cat-1",
+      "category": "Women's",
+      "brand": "DRIFT Atelier",
+      "regularPrice": 135,
+      "salePrice": 115,
+      "discountPercent": 15,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 27,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": true,
+      "bestSeller": true,
+      "rating": 4.6,
+      "reviewCount": 48,
+      "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Linen Summer Midi Dress (Edition II) crafted by DRIFT Atelier with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-244",
+      "sku": "DRF-244",
+      "slug": "architectural-wool-overcoat-edition-ii",
+      "barcode": "8901234244",
+      "name": "Architectural Wool Overcoat (Edition II)",
+      "categoryId": "cat-5",
+      "category": "Outerwear",
+      "brand": "DRIFT Atelier",
+      "regularPrice": 320,
+      "salePrice": 279,
+      "discountPercent": 13,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 28,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": true,
+      "bestSeller": false,
+      "rating": 4.7,
+      "reviewCount": 51,
+      "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Architectural Wool Overcoat (Edition II) crafted by DRIFT Atelier with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-245",
+      "sku": "DRF-245",
+      "slug": "velocity-running-sneakers-edition-ii",
+      "barcode": "8901234245",
+      "name": "Velocity Running Sneakers (Edition II)",
+      "categoryId": "cat-9",
+      "category": "Footwear",
+      "brand": "DRIFT Footwear",
+      "regularPrice": 160,
+      "salePrice": 139,
+      "discountPercent": 13,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 29,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": true,
+      "bestSeller": false,
+      "rating": 4.8,
+      "reviewCount": 54,
+      "image": "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Velocity Running Sneakers (Edition II) crafted by DRIFT Footwear with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-246",
+      "sku": "DRF-246",
+      "slug": "minimalist-white-court-shoes-edition-ii",
+      "barcode": "8901234246",
+      "name": "Minimalist White Court Shoes (Edition II)",
+      "categoryId": "cat-9",
+      "category": "Footwear",
+      "brand": "DRIFT Footwear",
+      "regularPrice": 130,
+      "salePrice": 110,
+      "discountPercent": 15,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 30,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": true,
+      "bestSeller": true,
+      "rating": 4.9,
+      "reviewCount": 57,
+      "image": "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Minimalist White Court Shoes (Edition II) crafted by DRIFT Footwear with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-247",
+      "sku": "DRF-247",
+      "slug": "full-grain-leather-derby-edition-ii",
+      "barcode": "8901234247",
+      "name": "Full-Grain Leather Derby (Edition II)",
+      "categoryId": "cat-9",
+      "category": "Footwear",
+      "brand": "DRIFT Footwear",
+      "regularPrice": 220,
+      "salePrice": 189,
+      "discountPercent": 14,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 31,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": true,
+      "bestSeller": false,
+      "rating": 4.2,
+      "reviewCount": 60,
+      "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Full-Grain Leather Derby (Edition II) crafted by DRIFT Footwear with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-248",
+      "sku": "DRF-248",
+      "slug": "aero-training-sneakers-edition-ii",
+      "barcode": "8901234248",
+      "name": "Aero Training Sneakers (Edition II)",
+      "categoryId": "cat-9",
+      "category": "Footwear",
+      "brand": "DRIFT Footwear",
+      "regularPrice": 145,
+      "salePrice": 125,
+      "discountPercent": 14,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 32,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": true,
+      "bestSeller": false,
+      "rating": 4.3,
+      "reviewCount": 63,
+      "image": "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Aero Training Sneakers (Edition II) crafted by DRIFT Footwear with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-249",
+      "sku": "DRF-249",
+      "slug": "matte-brass-table-lamp-edition-ii",
+      "barcode": "8901234249",
+      "name": "Matte Brass Table Lamp (Edition II)",
+      "categoryId": "cat-10",
+      "category": "Home & Living",
+      "brand": "DRIFT Living",
+      "regularPrice": 120,
+      "salePrice": 98,
+      "discountPercent": 18,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 33,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": true,
+      "bestSeller": true,
+      "rating": 4.4,
+      "reviewCount": 66,
+      "image": "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1580480055273-228ff5388ef8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Matte Brass Table Lamp (Edition II) crafted by DRIFT Living with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-250",
+      "sku": "DRF-250",
+      "slug": "ergonomic-mesh-office-chair-edition-ii",
+      "barcode": "8901234250",
+      "name": "Ergonomic Mesh Office Chair (Edition II)",
+      "categoryId": "cat-10",
+      "category": "Home & Living",
+      "brand": "DRIFT Living",
+      "regularPrice": 380,
+      "salePrice": 329,
+      "discountPercent": 13,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 34,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": true,
+      "bestSeller": false,
+      "rating": 4.5,
+      "reviewCount": 69,
+      "image": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1580480055273-228ff5388ef8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Ergonomic Mesh Office Chair (Edition II) crafted by DRIFT Living with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-251",
+      "sku": "DRF-251",
+      "slug": "400tc-egyptian-cotton-bedsheet-edition-ii",
+      "barcode": "8901234251",
+      "name": "400TC Egyptian Cotton Bedsheet (Edition II)",
+      "categoryId": "cat-10",
+      "category": "Home & Living",
+      "brand": "DRIFT Living",
+      "regularPrice": 150,
+      "salePrice": 128,
+      "discountPercent": 15,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 35,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": true,
+      "bestSeller": false,
+      "rating": 4.6,
+      "reviewCount": 72,
+      "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1580480055273-228ff5388ef8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "400TC Egyptian Cotton Bedsheet (Edition II) crafted by DRIFT Living with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-252",
+      "sku": "DRF-252",
+      "slug": "minimalist-steel-wall-clock-edition-ii",
+      "barcode": "8901234252",
+      "name": "Minimalist Steel Wall Clock (Edition II)",
+      "categoryId": "cat-10",
+      "category": "Home & Living",
+      "brand": "DRIFT Living",
+      "regularPrice": 75,
+      "salePrice": 62,
+      "discountPercent": 17,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 36,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": true,
+      "bestSeller": true,
+      "rating": 4.7,
+      "reviewCount": 75,
+      "image": "https://images.unsplash.com/photo-1580480055273-228ff5388ef8?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1580480055273-228ff5388ef8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Minimalist Steel Wall Clock (Edition II) crafted by DRIFT Living with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-253",
+      "sku": "DRF-253",
+      "slug": "modular-kitchen-storage-set-edition-ii",
+      "barcode": "8901234253",
+      "name": "Modular Kitchen Storage Set (Edition II)",
+      "categoryId": "cat-10",
+      "category": "Home & Living",
+      "brand": "DRIFT Living",
+      "regularPrice": 85,
+      "salePrice": 72,
+      "discountPercent": 15,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 37,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": true,
+      "bestSeller": false,
+      "rating": 4.8,
+      "reviewCount": 78,
+      "image": "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1580480055273-228ff5388ef8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Modular Kitchen Storage Set (Edition II) crafted by DRIFT Living with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-254",
+      "sku": "DRF-254",
+      "slug": "barrier-repair-skincare-kit-edition-ii",
+      "barcode": "8901234254",
+      "name": "Barrier Repair Skincare Kit (Edition II)",
+      "categoryId": "cat-11",
+      "category": "Beauty & Personal Care",
+      "brand": "DRIFT Botanics",
+      "regularPrice": 95,
+      "salePrice": 79,
+      "discountPercent": 17,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 38,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": true,
+      "bestSeller": false,
+      "rating": 4.9,
+      "reviewCount": 81,
+      "image": "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Barrier Repair Skincare Kit (Edition II) crafted by DRIFT Botanics with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-255",
+      "sku": "DRF-255",
+      "slug": "hydrating-ceramide-moisturizer-edition-ii",
+      "barcode": "8901234255",
+      "name": "Hydrating Ceramide Moisturizer (Edition II)",
+      "categoryId": "cat-11",
+      "category": "Beauty & Personal Care",
+      "brand": "DRIFT Botanics",
+      "regularPrice": 48,
+      "salePrice": 42,
+      "discountPercent": 13,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 39,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": true,
+      "bestSeller": true,
+      "rating": 4.2,
+      "reviewCount": 84,
+      "image": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Hydrating Ceramide Moisturizer (Edition II) crafted by DRIFT Botanics with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-256",
+      "sku": "DRF-256",
+      "slug": "botanical-hair-care-duo-edition-ii",
+      "barcode": "8901234256",
+      "name": "Botanical Hair Care Duo (Edition II)",
+      "categoryId": "cat-11",
+      "category": "Beauty & Personal Care",
+      "brand": "DRIFT Botanics",
+      "regularPrice": 64,
+      "salePrice": 54,
+      "discountPercent": 16,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 40,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": true,
+      "bestSeller": false,
+      "rating": 4.3,
+      "reviewCount": 87,
+      "image": "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Botanical Hair Care Duo (Edition II) crafted by DRIFT Botanics with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-257",
+      "sku": "DRF-257",
+      "slug": "noir-cedar-eau-de-parfum-edition-ii",
+      "barcode": "8901234257",
+      "name": "Noir Cedar Eau de Parfum (Edition II)",
+      "categoryId": "cat-11",
+      "category": "Beauty & Personal Care",
+      "brand": "DRIFT Botanics",
+      "regularPrice": 135,
+      "salePrice": 115,
+      "discountPercent": 15,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 41,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": true,
+      "bestSeller": false,
+      "rating": 4.4,
+      "reviewCount": 90,
+      "image": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Noir Cedar Eau de Parfum (Edition II) crafted by DRIFT Botanics with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-258",
+      "sku": "DRF-258",
+      "slug": "chronograph-steel-watch-edition-ii",
+      "barcode": "8901234258",
+      "name": "Chronograph Steel Watch (Edition II)",
+      "categoryId": "cat-12",
+      "category": "Accessories",
+      "brand": "DRIFT Atelier",
+      "regularPrice": 280,
+      "salePrice": 245,
+      "discountPercent": 13,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 42,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": true,
+      "bestSeller": true,
+      "rating": 4.5,
+      "reviewCount": 93,
+      "image": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Chronograph Steel Watch (Edition II) crafted by DRIFT Atelier with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-259",
+      "sku": "DRF-259",
+      "slug": "full-grain-leather-tote-edition-ii",
+      "barcode": "8901234259",
+      "name": "Full-Grain Leather Tote (Edition II)",
+      "categoryId": "cat-12",
+      "category": "Accessories",
+      "brand": "DRIFT Atelier",
+      "regularPrice": 240,
+      "salePrice": 205,
+      "discountPercent": 15,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 43,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": true,
+      "bestSeller": false,
+      "rating": 4.6,
+      "reviewCount": 96,
+      "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Full-Grain Leather Tote (Edition II) crafted by DRIFT Atelier with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-260",
+      "sku": "DRF-260",
+      "slug": "polarized-acetate-sunglasses-edition-ii",
+      "barcode": "8901234260",
+      "name": "Polarized Acetate Sunglasses (Edition II)",
+      "categoryId": "cat-12",
+      "category": "Accessories",
+      "brand": "DRIFT Atelier",
+      "regularPrice": 155,
+      "salePrice": 132,
+      "discountPercent": 15,
+      "taxRate": 8.5,
+      "currency": "USD",
+      "stockQty": 44,
+      "reservedQty": 0,
+      "reorderLevel": 5,
+      "published": true,
+      "featured": false,
+      "newArrival": true,
+      "bestSeller": false,
+      "rating": 4.7,
+      "reviewCount": 99,
+      "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availableColors": [
+        "Obsidian Black",
+        "Ivory",
+        "Slate Grey"
+      ],
+      "description": "Polarized Acetate Sunglasses (Edition II) crafted by DRIFT Atelier with precision materials and modern ergonomics.",
+      "createdAt": "2026-03-01T10:00:00.000Z"
     }
   ],
   "categories": [
@@ -361,6 +3417,62 @@
       "status": "active",
       "description": "Structured coats and technical jackets",
       "seoTitle": "Outerwear | DRIFT"
+    },
+    {
+      "id": "cat-6",
+      "name": "Electronics",
+      "slug": "electronics",
+      "parentId": null,
+      "status": "active",
+      "description": "Flagship smartphones, laptops, and audio"
+    },
+    {
+      "id": "cat-7",
+      "name": "Smartphones",
+      "slug": "smartphones",
+      "parentId": "cat-6",
+      "status": "active",
+      "description": "Next-generation mobile devices"
+    },
+    {
+      "id": "cat-8",
+      "name": "Laptops",
+      "slug": "laptops",
+      "parentId": "cat-6",
+      "status": "active",
+      "description": "High-performance ultrabooks and workstations"
+    },
+    {
+      "id": "cat-9",
+      "name": "Footwear",
+      "slug": "footwear",
+      "parentId": null,
+      "status": "active",
+      "description": "Running sneakers, leather shoes, and boots"
+    },
+    {
+      "id": "cat-10",
+      "name": "Home & Living",
+      "slug": "home-living",
+      "parentId": null,
+      "status": "active",
+      "description": "Minimalist lighting, furniture, and decor"
+    },
+    {
+      "id": "cat-11",
+      "name": "Beauty & Personal Care",
+      "slug": "beauty",
+      "parentId": null,
+      "status": "active",
+      "description": "Skincare essentials, fragrances, and grooming"
+    },
+    {
+      "id": "cat-12",
+      "name": "Accessories",
+      "slug": "accessories",
+      "parentId": null,
+      "status": "active",
+      "description": "Watches, bags, and everyday carry"
     }
   ],
   "attributes": [
@@ -509,6 +3621,156 @@
       "amount": 96.63,
       "status": "pending",
       "createdAt": "2026-12-23T18:30:05.000Z"
+    },
+    {
+      "id": "PAY-DEMO-1001",
+      "orderId": "ORD-DEMO-1001",
+      "userId": "usr-demo-1",
+      "amount": 287.52,
+      "currency": "USD",
+      "method": "card_sandbox",
+      "status": "succeeded",
+      "createdAt": "2026-03-11T12:01:00.000Z"
+    },
+    {
+      "id": "PAY-DEMO-1002",
+      "orderId": "ORD-DEMO-1002",
+      "userId": "usr-demo-2",
+      "amount": 975.41,
+      "currency": "USD",
+      "method": "card_sandbox",
+      "status": "succeeded",
+      "createdAt": "2026-03-12T12:01:00.000Z"
+    },
+    {
+      "id": "PAY-DEMO-1003",
+      "orderId": "ORD-DEMO-1003",
+      "userId": "usr-demo-3",
+      "amount": 378.66,
+      "currency": "USD",
+      "method": "card_sandbox",
+      "status": "succeeded",
+      "createdAt": "2026-03-13T12:01:00.000Z"
+    },
+    {
+      "id": "PAY-DEMO-1004",
+      "orderId": "ORD-DEMO-1004",
+      "userId": "usr-demo-4",
+      "amount": 139.97,
+      "currency": "USD",
+      "method": "card_sandbox",
+      "status": "succeeded",
+      "createdAt": "2026-03-14T12:01:00.000Z"
+    },
+    {
+      "id": "PAY-DEMO-1005",
+      "orderId": "ORD-DEMO-1005",
+      "userId": "usr-demo-5",
+      "amount": 91.14,
+      "currency": "USD",
+      "method": "card_sandbox",
+      "status": "refunded",
+      "createdAt": "2026-03-15T12:01:00.000Z"
+    },
+    {
+      "id": "PAY-DEMO-1006",
+      "orderId": "ORD-DEMO-1006",
+      "userId": "usr-demo-1",
+      "amount": 41.23,
+      "currency": "USD",
+      "method": "card_sandbox",
+      "status": "succeeded",
+      "createdAt": "2026-03-16T12:01:00.000Z"
+    },
+    {
+      "id": "PAY-DEMO-1007",
+      "orderId": "ORD-DEMO-1007",
+      "userId": "usr-demo-2",
+      "amount": 128.03,
+      "currency": "USD",
+      "method": "card_sandbox",
+      "status": "succeeded",
+      "createdAt": "2026-03-17T12:01:00.000Z"
+    },
+    {
+      "id": "PAY-DEMO-1008",
+      "orderId": "ORD-DEMO-1008",
+      "userId": "usr-demo-3",
+      "amount": 124.77,
+      "currency": "USD",
+      "method": "card_sandbox",
+      "status": "succeeded",
+      "createdAt": "2026-03-18T12:01:00.000Z"
+    },
+    {
+      "id": "PAY-DEMO-1009",
+      "orderId": "ORD-DEMO-1009",
+      "userId": "usr-demo-4",
+      "amount": 150.81,
+      "currency": "USD",
+      "method": "card_sandbox",
+      "status": "succeeded",
+      "createdAt": "2026-03-19T12:01:00.000Z"
+    },
+    {
+      "id": "PAY-DEMO-1010",
+      "orderId": "ORD-DEMO-1010",
+      "userId": "usr-demo-5",
+      "amount": 205.06,
+      "currency": "USD",
+      "method": "card_sandbox",
+      "status": "refunded",
+      "createdAt": "2026-03-20T12:01:00.000Z"
+    },
+    {
+      "id": "PAY-DEMO-1011",
+      "orderId": "ORD-DEMO-1011",
+      "userId": "usr-demo-1",
+      "amount": 106.33,
+      "currency": "USD",
+      "method": "card_sandbox",
+      "status": "succeeded",
+      "createdAt": "2026-03-21T12:01:00.000Z"
+    },
+    {
+      "id": "PAY-DEMO-1012",
+      "orderId": "ORD-DEMO-1012",
+      "userId": "usr-demo-2",
+      "amount": 138.88,
+      "currency": "USD",
+      "method": "card_sandbox",
+      "status": "succeeded",
+      "createdAt": "2026-03-22T12:01:00.000Z"
+    },
+    {
+      "id": "PAY-DEMO-1013",
+      "orderId": "ORD-DEMO-1013",
+      "userId": "usr-demo-3",
+      "amount": 78.12,
+      "currency": "USD",
+      "method": "card_sandbox",
+      "status": "succeeded",
+      "createdAt": "2026-03-23T12:01:00.000Z"
+    },
+    {
+      "id": "PAY-DEMO-1014",
+      "orderId": "ORD-DEMO-1014",
+      "userId": "usr-demo-4",
+      "amount": 45.57,
+      "currency": "USD",
+      "method": "card_sandbox",
+      "status": "succeeded",
+      "createdAt": "2026-03-24T12:01:00.000Z"
+    },
+    {
+      "id": "PAY-DEMO-1015",
+      "orderId": "ORD-DEMO-1015",
+      "userId": "usr-demo-5",
+      "amount": 124.77,
+      "currency": "USD",
+      "method": "card_sandbox",
+      "status": "refunded",
+      "createdAt": "2026-03-25T12:01:00.000Z"
     }
   ],
   "shipments": [
@@ -531,6 +3793,141 @@
       "cost": 0,
       "shippedAt": null,
       "deliveredAt": null
+    },
+    {
+      "id": "SHP-DEMO-1001",
+      "orderId": "ORD-DEMO-1001",
+      "userId": "usr-demo-1",
+      "carrier": "DRIFT Express",
+      "trackingNumber": "DRFTRK90001",
+      "status": "preparing",
+      "createdAt": "2026-03-11T14:00:00.000Z"
+    },
+    {
+      "id": "SHP-DEMO-1002",
+      "orderId": "ORD-DEMO-1002",
+      "userId": "usr-demo-2",
+      "carrier": "DRIFT Express",
+      "trackingNumber": "DRFTRK90002",
+      "status": "preparing",
+      "createdAt": "2026-03-12T14:00:00.000Z"
+    },
+    {
+      "id": "SHP-DEMO-1003",
+      "orderId": "ORD-DEMO-1003",
+      "userId": "usr-demo-3",
+      "carrier": "DRIFT Express",
+      "trackingNumber": "DRFTRK90003",
+      "status": "in_transit",
+      "createdAt": "2026-03-13T14:00:00.000Z"
+    },
+    {
+      "id": "SHP-DEMO-1004",
+      "orderId": "ORD-DEMO-1004",
+      "userId": "usr-demo-4",
+      "carrier": "DRIFT Express",
+      "trackingNumber": "DRFTRK90004",
+      "status": "delivered",
+      "createdAt": "2026-03-14T14:00:00.000Z"
+    },
+    {
+      "id": "SHP-DEMO-1005",
+      "orderId": "ORD-DEMO-1005",
+      "userId": "usr-demo-5",
+      "carrier": "DRIFT Express",
+      "trackingNumber": "DRFTRK90005",
+      "status": "preparing",
+      "createdAt": "2026-03-15T14:00:00.000Z"
+    },
+    {
+      "id": "SHP-DEMO-1006",
+      "orderId": "ORD-DEMO-1006",
+      "userId": "usr-demo-1",
+      "carrier": "DRIFT Express",
+      "trackingNumber": "DRFTRK90006",
+      "status": "preparing",
+      "createdAt": "2026-03-16T14:00:00.000Z"
+    },
+    {
+      "id": "SHP-DEMO-1007",
+      "orderId": "ORD-DEMO-1007",
+      "userId": "usr-demo-2",
+      "carrier": "DRIFT Express",
+      "trackingNumber": "DRFTRK90007",
+      "status": "preparing",
+      "createdAt": "2026-03-17T14:00:00.000Z"
+    },
+    {
+      "id": "SHP-DEMO-1008",
+      "orderId": "ORD-DEMO-1008",
+      "userId": "usr-demo-3",
+      "carrier": "DRIFT Express",
+      "trackingNumber": "DRFTRK90008",
+      "status": "in_transit",
+      "createdAt": "2026-03-18T14:00:00.000Z"
+    },
+    {
+      "id": "SHP-DEMO-1009",
+      "orderId": "ORD-DEMO-1009",
+      "userId": "usr-demo-4",
+      "carrier": "DRIFT Express",
+      "trackingNumber": "DRFTRK90009",
+      "status": "delivered",
+      "createdAt": "2026-03-19T14:00:00.000Z"
+    },
+    {
+      "id": "SHP-DEMO-1010",
+      "orderId": "ORD-DEMO-1010",
+      "userId": "usr-demo-5",
+      "carrier": "DRIFT Express",
+      "trackingNumber": "DRFTRK90010",
+      "status": "preparing",
+      "createdAt": "2026-03-20T14:00:00.000Z"
+    },
+    {
+      "id": "SHP-DEMO-1011",
+      "orderId": "ORD-DEMO-1011",
+      "userId": "usr-demo-1",
+      "carrier": "DRIFT Express",
+      "trackingNumber": "DRFTRK90011",
+      "status": "preparing",
+      "createdAt": "2026-03-21T14:00:00.000Z"
+    },
+    {
+      "id": "SHP-DEMO-1012",
+      "orderId": "ORD-DEMO-1012",
+      "userId": "usr-demo-2",
+      "carrier": "DRIFT Express",
+      "trackingNumber": "DRFTRK90012",
+      "status": "preparing",
+      "createdAt": "2026-03-22T14:00:00.000Z"
+    },
+    {
+      "id": "SHP-DEMO-1013",
+      "orderId": "ORD-DEMO-1013",
+      "userId": "usr-demo-3",
+      "carrier": "DRIFT Express",
+      "trackingNumber": "DRFTRK90013",
+      "status": "in_transit",
+      "createdAt": "2026-03-23T14:00:00.000Z"
+    },
+    {
+      "id": "SHP-DEMO-1014",
+      "orderId": "ORD-DEMO-1014",
+      "userId": "usr-demo-4",
+      "carrier": "DRIFT Express",
+      "trackingNumber": "DRFTRK90014",
+      "status": "delivered",
+      "createdAt": "2026-03-24T14:00:00.000Z"
+    },
+    {
+      "id": "SHP-DEMO-1015",
+      "orderId": "ORD-DEMO-1015",
+      "userId": "usr-demo-5",
+      "carrier": "DRIFT Express",
+      "trackingNumber": "DRFTRK90015",
+      "status": "preparing",
+      "createdAt": "2026-03-25T14:00:00.000Z"
     }
   ],
   "returns": [
@@ -580,6 +3977,30 @@
       "usedCount": 19,
       "expiresAt": "2027-06-30",
       "status": "active"
+    },
+    {
+      "id": "cp-welcome10",
+      "code": "WELCOME10",
+      "discountType": "percent",
+      "discountValue": 10,
+      "minOrder": 50,
+      "active": true
+    },
+    {
+      "id": "cp-save15",
+      "code": "SAVE15",
+      "discountType": "percent",
+      "discountValue": 15,
+      "minOrder": 120,
+      "active": true
+    },
+    {
+      "id": "cp-freeship",
+      "code": "FREESHIP",
+      "discountType": "shipping",
+      "discountValue": 100,
+      "minOrder": 0,
+      "active": true
     }
   ],
   "promotions": [
@@ -611,6 +4032,26 @@
     "usr-cust-1": [
       "prod-103",
       "prod-102"
+    ],
+    "usr-demo-1": [
+      "prod-101",
+      "prod-201"
+    ],
+    "usr-demo-2": [
+      "prod-101",
+      "prod-201"
+    ],
+    "usr-demo-3": [
+      "prod-101",
+      "prod-201"
+    ],
+    "usr-demo-4": [
+      "prod-101",
+      "prod-201"
+    ],
+    "usr-demo-5": [
+      "prod-101",
+      "prod-201"
     ]
   },
   "addresses": {
@@ -625,6 +4066,76 @@
         "country": "US",
         "isDefault": true,
         "isBilling": true
+      }
+    ],
+    "usr-demo-1": [
+      {
+        "id": "addr-usr-demo-1-1",
+        "name": "Alex Morgan",
+        "phone": "+1 (555) 101-2020",
+        "street": "450 Mercer Street, Apt 4B",
+        "city": "New York",
+        "state": "NY",
+        "postalCode": "10013",
+        "country": "United States",
+        "type": "delivery",
+        "isDefault": true
+      }
+    ],
+    "usr-demo-2": [
+      {
+        "id": "addr-usr-demo-2-1",
+        "name": "Sophia Williams",
+        "phone": "+1 (555) 202-3030",
+        "street": "450 Mercer Street, Apt 4B",
+        "city": "New York",
+        "state": "NY",
+        "postalCode": "10013",
+        "country": "United States",
+        "type": "delivery",
+        "isDefault": true
+      }
+    ],
+    "usr-demo-3": [
+      {
+        "id": "addr-usr-demo-3-1",
+        "name": "Ethan Carter",
+        "phone": "+1 (555) 303-4040",
+        "street": "450 Mercer Street, Apt 4B",
+        "city": "New York",
+        "state": "NY",
+        "postalCode": "10013",
+        "country": "United States",
+        "type": "delivery",
+        "isDefault": true
+      }
+    ],
+    "usr-demo-4": [
+      {
+        "id": "addr-usr-demo-4-1",
+        "name": "Olivia Brown",
+        "phone": "+1 (555) 404-5050",
+        "street": "450 Mercer Street, Apt 4B",
+        "city": "New York",
+        "state": "NY",
+        "postalCode": "10013",
+        "country": "United States",
+        "type": "delivery",
+        "isDefault": true
+      }
+    ],
+    "usr-demo-5": [
+      {
+        "id": "addr-usr-demo-5-1",
+        "name": "Noah Wilson",
+        "phone": "+1 (555) 505-6060",
+        "street": "450 Mercer Street, Apt 4B",
+        "city": "New York",
+        "state": "NY",
+        "postalCode": "10013",
+        "country": "United States",
+        "type": "delivery",
+        "isDefault": true
       }
     ]
   },

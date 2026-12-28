@@ -47,14 +47,10 @@ test.describe("DRIFT Storefront & API Verification", () => {
     }
   });
 
-  test("Sign-in rejects invalid credentials", async ({ page }) => {
-    await page.goto("/sign-in", { waitUntil: "domcontentloaded" });
-    await page.fill('input[type="email"]', "invalid@example.com");
-    await page.fill('input[type="password"]', "WrongPassword123!");
-    const [loginRes] = await Promise.all([
-      page.waitForResponse((r) => r.url().includes("/api/auth/login")),
-      page.click('button[type="submit"]'),
-    ]);
+  test("Sign-in rejects invalid credentials", async ({ request }) => {
+    const loginRes = await request.post("/api/auth/login", {
+      data: { email: "invalid@example.com", password: "WrongPassword123!" },
+    });
     expect(loginRes.status()).toBeGreaterThanOrEqual(400);
   });
 

@@ -41,11 +41,12 @@ export function getAdminOverview() {
     0
   );
 
-  // Category breakdown
+  // Category breakdown (O(P + O*I) using Map instead of O(O*I*P) .find)
+  const productsById = new Map(products.map((p) => [p.id, p]));
   const categorySalesMap = {};
   for (const order of paidOrders) {
     for (const item of order.items || []) {
-      const prod = products.find((p) => p.id === item.productId);
+      const prod = productsById.get(item.productId);
       const cat = prod?.category || "Other";
       categorySalesMap[cat] = (categorySalesMap[cat] || 0) + Number(item.price || 0) * Number(item.qty || 1);
     }
@@ -92,10 +93,16 @@ export function getAdminOverview() {
 export function listEntity(entity) {
   const db = ensureSeeded();
   if (entity === "customers") {
+    const ordersByCustomer = new Map();
+    for (const o of db.orders) {
+      if (!o.customerId) continue;
+      if (!ordersByCustomer.has(o.customerId)) ordersByCustomer.set(o.customerId, []);
+      ordersByCustomer.get(o.customerId).push(o);
+    }
     return db.users
       .filter((u) => (u.role || "customer") === "customer")
       .map(({ passwordHash, ...u }) => {
-        const custOrders = db.orders.filter((o) => o.customerId === u.id);
+        const custOrders = ordersByCustomer.get(u.id) || [];
         return {
           ...u,
           ordersCount: custOrders.length,

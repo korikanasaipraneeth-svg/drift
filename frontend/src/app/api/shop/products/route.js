@@ -9,8 +9,8 @@ function slugify(str) {
     .replace(/(^-|-$)/g, "");
 }
 
-function enrichProduct(p, db) {
-  const reviews = (db.reviews || []).filter((r) => r.productId === p.id);
+function enrichProduct(p, reviewsByProductId) {
+  const reviews = reviewsByProductId.get(p.id) || [];
   const avgRating =
     reviews.length > 0
       ? Number((reviews.reduce((sum, r) => sum + (r.rating || 5), 0) / reviews.length).toFixed(1))
@@ -53,9 +53,15 @@ export const GET = withApiHandler(async (request) => {
   const page = Math.max(1, Number(searchParams.get("page") || 1));
   const limit = Math.min(48, Math.max(1, Number(searchParams.get("limit") || 12)));
 
+  const reviewsByProductId = new Map();
+  for (const r of db.reviews || []) {
+    if (!reviewsByProductId.has(r.productId)) reviewsByProductId.set(r.productId, []);
+    reviewsByProductId.get(r.productId).push(r);
+  }
+
   let items = (db.products || [])
     .filter((p) => p.published !== false)
-    .map((p) => enrichProduct(p, db));
+    .map((p) => enrichProduct(p, reviewsByProductId));
 
   // Facets from all published products
   const categories = (db.categories || []).filter((c) => c.status !== "inactive");
