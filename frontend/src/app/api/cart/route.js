@@ -56,6 +56,7 @@ function computeCartTotals(cart, db) {
       unitPrice,
       regularPrice: Number(product.regularPrice),
       quantity,
+      minOrderQty: Number(product.minOrderQty || 1),
       availableQty,
       inStock: availableQty > 0,
       lineTotal,
@@ -156,7 +157,11 @@ export const POST = withApiHandler(async (request) => {
     if (availableQty <= 0) throw new AppError("Product is out of stock", 400, "OUT_OF_STOCK");
 
     const variant = body.variant || { color: "Obsidian Black", size: "M" };
+    const minQty = Number(product.minOrderQty || 1);
     const qty = Math.max(1, Number(body.quantity || 1));
+    if (qty < minQty) {
+      throw new AppError(`Minimum order quantity for ${product.name} is ${minQty}`, 400, "MOQ_VIOLATION");
+    }
     const existing = cart.items.find(
       (i) =>
         i.productId === product.id &&
@@ -180,6 +185,15 @@ export const POST = withApiHandler(async (request) => {
     if (qty <= 0) {
       cart.items = cart.items.filter((i) => i.id !== body.itemId);
     } else {
+      const product = (db.products || []).find((p) => p.id === item.productId);
+      const minQty = Number(product?.minOrderQty || 1);
+      if (qty < minQty) {
+        throw new AppError(`Minimum order quantity for ${product?.name || "this item"} is ${minQty}`, 400, "MOQ_VIOLATION");
+      }
+      const availableQty = Math.max(0, (product?.stockQty || 0) - (product?.reservedQty || 0));
+      if (availableQty > 0 && qty > availableQty) {
+        throw new AppError(`Only ${availableQty} units available for ${product?.name || "this item"}`, 400, "INSUFFICIENT_STOCK");
+      }
       item.quantity = qty;
     }
   } else if (action === "remove") {
