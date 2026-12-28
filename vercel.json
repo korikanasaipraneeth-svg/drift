@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "npm --prefix frontend install",
+  "buildCommand": "cd frontend && npx prisma generate && npm run build",
+  "outputDirectory": "frontend/.next"
+}
