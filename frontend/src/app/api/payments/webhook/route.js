@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { verifyRazorpayWebhookSignature, verifyStripeWebhookSignature } from "@backend/lib/payments";
 import { ensureSeeded } from "@backend/lib/seed";
 import { writeDb } from "@backend/lib/db";
+import { reconcileWebhookEvent } from "@backend/services/returns-reconciliation.service";
 
 export async function POST(request) {
   const rawBody = await request.text();
@@ -41,6 +42,7 @@ export async function POST(request) {
     db.processedWebhookEvents = db.processedWebhookEvents.slice(-500);
   }
 
+  const reconciliation = reconcileWebhookEvent(db, { provider, eventId, payload });
   writeDb(db);
-  return NextResponse.json({ received: true, provider, eventId });
+  return NextResponse.json({ received: true, provider, eventId, reconciliation });
 }
