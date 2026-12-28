@@ -35,7 +35,16 @@ export const POST = withApiHandler(async (request) => {
     notes,
     paymentMethod = "card",
     simulatePayment = "success",
+    idempotencyKey: bodyIdempotencyKey,
   } = body;
+
+  const idempotencyKey = bodyIdempotencyKey || request.headers.get("x-idempotency-key");
+  if (idempotencyKey) {
+    const existingOrder = (db.orders || []).find((o) => o.idempotencyKey === idempotencyKey);
+    if (existingOrder) {
+      return NextResponse.json({ order: existingOrder, duplicate: true }, { status: 200 });
+    }
+  }
 
   if (!customerInfo?.name || !customerInfo?.email) {
     throw new AppError("Customer name and email are required", 400, "VALIDATION_ERROR");
@@ -73,15 +82,35 @@ export const POST = withApiHandler(async (request) => {
 
   subtotal = Number(subtotal.toFixed(2));
   let discount = 0;
+  let appliedCouponRecord = null;
   if (cart.couponCode) {
     const coupon = (db.coupons || []).find(
       (c) => c.code.toUpperCase() === cart.couponCode.toUpperCase() && c.status !== "inactive"
     );
     if (coupon) {
-      discount =
-        coupon.type === "percent"
-          ? Number(((subtotal * Number(coupon.value || 0)) / 100).toFixed(2))
-          : Math.min(subtotal, Number(coupon.value || 0));
+      const notExpired = !coupon.expiresAt || new Date(coupon.expiresAt).getTime() > Date.now();
+      const meetsMin = !coupon.minPurchase || subtotal >= Number(coupon.minPurchase);
+      const underLimit = !coupon.maxUses || Number(coupon.usedCount || 0) < Number(coupon.maxUses);
+      if (notExpired && meetsMin && underLimit) {
+        discount =
+          coupon.type === "percent"
+            ? Number(((subtotal * Number(coupon.value || 0)) / 100).toFixed(2))
+            : Math.min(subtotal, Number(coupon.value || 0));
+        appliedCouponRecord = coupon;
+      }
+    }
+  }
+
+  let giftCardApplied = 0;
+  let appliedGiftCardRecord = null;
+  if (cart.giftCardCode) {
+    const gc = (db.giftCards || []).find(
+      (g) => g.code.toUpperCase() === cart.giftCardCode.toUpperCase() && g.status === "active" && Number(g.balance) > 0
+    );
+    if (gc) {
+      const afterDiscount = Math.max(0, subtotal - discount);
+      giftCardApplied = Number(Math.min(afterDiscount, Number(gc.balance)).toFixed(2));
+      appliedGiftCardRecord = gc;
     }
   }
 
@@ -89,7 +118,7 @@ export const POST = withApiHandler(async (request) => {
   const tax = Number((taxable * 0.085).toFixed(2));
   const shipping =
     deliveryMethod === "express" ? 18 : deliveryMethod === "pickup" ? 0 : subtotal >= 150 ? 0 : 10;
-  const total = Number((taxable + tax + shipping).toFixed(2));
+  const total = Number(Math.max(0, taxable + tax + shipping - giftCardApplied).toFixed(2));
 
   // Sandbox payment verification
   if (simulatePayment === "fail") {
@@ -112,15 +141,38 @@ export const POST = withApiHandler(async (request) => {
   const orderId = `ord-${Date.now()}`;
   const orderRef = `SO-${new Date().getFullYear()}-${String((db.orders?.length || 0) + 101).padStart(4, "0")}`;
 
-  // Deduct stock
+  // Deduct stock and record stock movements
+  if (!Array.isArray(db.stockMovements)) db.stockMovements = [];
   for (const oi of orderItems) {
     const p = db.products.find((pr) => pr.id === oi.productId);
-    if (p) p.stockQty = Math.max(0, (p.stockQty || 0) - oi.quantity);
+    if (p) {
+      p.stockQty = Math.max(0, (p.stockQty || 0) - oi.quantity);
+      db.stockMovements.unshift({
+        id: `mov-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        productId: p.id,
+        sku: p.sku,
+        type: "sale_deduction",
+        quantity: -oi.quantity,
+        reference: orderRef,
+        createdAt: now,
+      });
+    }
+  }
+
+  if (appliedCouponRecord) {
+    appliedCouponRecord.usedCount = Number(appliedCouponRecord.usedCount || 0) + 1;
+  }
+  if (appliedGiftCardRecord && giftCardApplied > 0) {
+    appliedGiftCardRecord.balance = Number((Number(appliedGiftCardRecord.balance) - giftCardApplied).toFixed(2));
+    if (appliedGiftCardRecord.balance <= 0) {
+      appliedGiftCardRecord.status = "redeemed";
+    }
   }
 
   const order = {
     id: orderId,
     reference: orderRef,
+    idempotencyKey: idempotencyKey || null,
     customerId: user ? user.id : "guest",
     customerName: customerInfo.name,
     customerEmail: customerInfo.email,
