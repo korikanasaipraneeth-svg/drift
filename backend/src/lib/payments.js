@@ -55,6 +55,50 @@ export function verifyRazorpaySignature({ orderId, paymentId, signature }) {
   return crypto.timingSafeEqual(sigBuf, expBuf);
 }
 
+export async function createRazorpayRefund({ paymentId, amountInSmallestUnit, notes = {} }) {
+  const keyId = process.env.RAZORPAY_KEY_ID;
+  const keySecret = process.env.RAZORPAY_KEY_SECRET;
+  if (!keyId || !keySecret) {
+    throw new Error("RAZORPAY_NOT_CONFIGURED");
+  }
+  const auth = Buffer.from(`${keyId}:${keySecret}`).toString("base64");
+  const payload = { notes };
+  if (amountInSmallestUnit && Number.isFinite(amountInSmallestUnit) && amountInSmallestUnit > 0) {
+    payload.amount = Math.round(amountInSmallestUnit);
+  }
+  const res = await fetch(`https://api.razorpay.com/v1/payments/${encodeURIComponent(paymentId)}/refund`, {
+    method: "POST",
+    headers: {
+      Authorization: `Basic ${auth}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Razorpay refund failed: ${errText}`);
+  }
+  return res.json();
+}
+
+export async function fetchRazorpayPayment(paymentId) {
+  const keyId = process.env.RAZORPAY_KEY_ID;
+  const keySecret = process.env.RAZORPAY_KEY_SECRET;
+  if (!keyId || !keySecret) {
+    throw new Error("RAZORPAY_NOT_CONFIGURED");
+  }
+  const auth = Buffer.from(`${keyId}:${keySecret}`).toString("base64");
+  const res = await fetch(`https://api.razorpay.com/v1/payments/${encodeURIComponent(paymentId)}`, {
+    method: "GET",
+    headers: { Authorization: `Basic ${auth}` },
+  });
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Razorpay payment fetch failed: ${errText}`);
+  }
+  return res.json();
+}
+
 export function verifyRazorpayWebhookSignature(rawBody, signature) {
   const secret = process.env.RAZORPAY_WEBHOOK_SECRET;
   if (!secret || !signature) return false;
@@ -63,6 +107,50 @@ export function verifyRazorpayWebhookSignature(rawBody, signature) {
   const expBuf = Buffer.from(expected, "utf8");
   if (sigBuf.length !== expBuf.length) return false;
   return crypto.timingSafeEqual(sigBuf, expBuf);
+}
+
+export async function createRazorpayRefund({ paymentId, amountInSmallestUnit, notes = {} }) {
+  const keyId = process.env.RAZORPAY_KEY_ID;
+  const keySecret = process.env.RAZORPAY_KEY_SECRET;
+  if (!keyId || !keySecret) {
+    throw new Error("RAZORPAY_NOT_CONFIGURED");
+  }
+  const auth = Buffer.from(`${keyId}:${keySecret}`).toString("base64");
+  const payload = { notes };
+  if (amountInSmallestUnit && Number.isFinite(amountInSmallestUnit) && amountInSmallestUnit > 0) {
+    payload.amount = Math.round(amountInSmallestUnit);
+  }
+  const res = await fetch(`https://api.razorpay.com/v1/payments/${encodeURIComponent(paymentId)}/refund`, {
+    method: "POST",
+    headers: {
+      Authorization: `Basic ${auth}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Razorpay refund failed: ${errText}`);
+  }
+  return res.json();
+}
+
+export async function fetchRazorpayPayment(paymentId) {
+  const keyId = process.env.RAZORPAY_KEY_ID;
+  const keySecret = process.env.RAZORPAY_KEY_SECRET;
+  if (!keyId || !keySecret) {
+    throw new Error("RAZORPAY_NOT_CONFIGURED");
+  }
+  const auth = Buffer.from(`${keyId}:${keySecret}`).toString("base64");
+  const res = await fetch(`https://api.razorpay.com/v1/payments/${encodeURIComponent(paymentId)}`, {
+    method: "GET",
+    headers: { Authorization: `Basic ${auth}` },
+  });
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Razorpay payment fetch failed: ${errText}`);
+  }
+  return res.json();
 }
 
 export function verifyStripeWebhookSignature(rawBody, sigHeader) {
@@ -81,4 +169,48 @@ export function verifyStripeWebhookSignature(rawBody, sigHeader) {
   const expBuf = Buffer.from(expected, "utf8");
   if (sigBuf.length !== expBuf.length) return false;
   return crypto.timingSafeEqual(sigBuf, expBuf);
+}
+
+export async function createRazorpayRefund({ paymentId, amountInSmallestUnit, notes = {} }) {
+  const keyId = process.env.RAZORPAY_KEY_ID;
+  const keySecret = process.env.RAZORPAY_KEY_SECRET;
+  if (!keyId || !keySecret) {
+    throw new Error("RAZORPAY_NOT_CONFIGURED");
+  }
+  const auth = Buffer.from(`${keyId}:${keySecret}`).toString("base64");
+  const payload = { notes };
+  if (amountInSmallestUnit && Number.isFinite(amountInSmallestUnit) && amountInSmallestUnit > 0) {
+    payload.amount = Math.round(amountInSmallestUnit);
+  }
+  const res = await fetch(`https://api.razorpay.com/v1/payments/${encodeURIComponent(paymentId)}/refund`, {
+    method: "POST",
+    headers: {
+      Authorization: `Basic ${auth}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Razorpay refund failed: ${errText}`);
+  }
+  return res.json();
+}
+
+export async function fetchRazorpayPayment(paymentId) {
+  const keyId = process.env.RAZORPAY_KEY_ID;
+  const keySecret = process.env.RAZORPAY_KEY_SECRET;
+  if (!keyId || !keySecret) {
+    throw new Error("RAZORPAY_NOT_CONFIGURED");
+  }
+  const auth = Buffer.from(`${keyId}:${keySecret}`).toString("base64");
+  const res = await fetch(`https://api.razorpay.com/v1/payments/${encodeURIComponent(paymentId)}`, {
+    method: "GET",
+    headers: { Authorization: `Basic ${auth}` },
+  });
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Razorpay payment fetch failed: ${errText}`);
+  }
+  return res.json();
 }
