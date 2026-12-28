@@ -1,0 +1,11 @@
+{
+  "totalPagesDiscovered": 38,
+  "totalFrontendRoutes": 38,
+  "totalBackendApiEndpoints": 64,
+  "totalRoutesDiscovered": 102,
+  "lintStatus": "PASS (0 errors)",
+  "databaseStatus": "PostgreSQL (drift_ecommerce) synced with Prisma schema",
+  "liveServerStatus": "NOT_RUNNING (http://127.0.0.1:3000/api/health timed out)",
+  "githubMainStatus": "Up to date at commit 6e0a6555",
+  "generatedAt": "2026-12-28T15:18:00+05:30"
+}
