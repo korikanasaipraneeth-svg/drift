@@ -2,11 +2,15 @@
 
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import CustomerAccountLayout from "@/components/account/CustomerAccountLayout";
 
 export default function OrderDetailPage({ params }) {
+  const router = useRouter();
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
+  const [reordering, setReordering] = useState(false);
+  const [reorderFeedback, setReorderFeedback] = useState(null);
 
   const load = useCallback(async () => {
     const res = await fetch(`/api/my/orders/${encodeURIComponent(params.orderId)}`, { cache: "no-store" });
@@ -27,6 +31,35 @@ export default function OrderDetailPage({ params }) {
     if (res.ok) load();
   };
 
+  const handleReorder = async (items = null) => {
+    if (reordering) return;
+    setReordering(true);
+    setReorderFeedback(null);
+    try {
+      const res = await fetch(`/api/my/orders/${encodeURIComponent(params.orderId)}/reorder`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(items ? { items } : {}),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setReorderFeedback({ type: "error", text: json.message || "Could not reorder items." });
+        return;
+      }
+      if (json.skipped?.length > 0) {
+        setReorderFeedback({
+          type: "warning",
+          text: `${json.message}. ${json.skipped.length} item(s) unavailable or out of stock.`,
+        });
+      }
+      router.push(json.redirectTo || "/cart");
+    } catch {
+      setReorderFeedback({ type: "error", text: "Network error while reordering." });
+    } finally {
+      setReordering(false);
+    }
+  };
+
   return (
     <CustomerAccountLayout title={`Order ${data?.order?.reference || ""}`}>
       {error ? (
@@ -40,7 +73,15 @@ export default function OrderDetailPage({ params }) {
               <p className="text-xs text-ink/50">Placed on {new Date(data.order.createdAt).toLocaleString()}</p>
               <p className="mt-1 text-sm font-medium capitalize">Status: {data.order.status} · Payment: {data.order.paymentStatus}</p>
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                disabled={reordering}
+                onClick={() => handleReorder(null)}
+                className="rounded-full bg-ink px-4 py-2 text-xs font-medium text-white hover:bg-ink/90 disabled:opacity-50"
+              >
+                {reordering ? "Adding to Cart..." : "Buy Again"}
+              </button>
               {["pending", "confirmed", "preparing"].includes((data.order.status || "").toLowerCase()) && (
                 <button
                   type="button"
@@ -56,6 +97,18 @@ export default function OrderDetailPage({ params }) {
             </div>
           </div>
 
+          {reorderFeedback && (
+            <div
+              className={`rounded-2xl border p-4 text-xs ${
+                reorderFeedback.type === "error"
+                  ? "border-red-200 bg-red-50 text-red-700"
+                  : "border-amber-200 bg-amber-50 text-amber-800"
+              }`}
+            >
+              {reorderFeedback.text}
+            </div>
+          )}
+
           <div className="rounded-3xl border border-black/10 bg-white p-6">
             <h2 className="mb-4 font-serif text-xl font-semibold">Items</h2>
             <div className="divide-y divide-black/5 text-sm">
@@ -65,7 +118,17 @@ export default function OrderDetailPage({ params }) {
                     <p className="font-medium">{item.name}</p>
                     <p className="text-xs text-ink/50">Qty: {item.quantity}</p>
                   </div>
-                  <p className="font-semibold">${Number(item.lineTotal || item.unitPrice * item.quantity).toFixed(2)}</p>
+                  <div className="flex items-center gap-3">
+                    <p className="font-semibold">${Number(item.lineTotal || item.unitPrice * item.quantity).toFixed(2)}</p>
+                    <button
+                      type="button"
+                      disabled={reordering}
+                      onClick={() => handleReorder([item])}
+                      className="rounded-full border border-black/15 px-3 py-1 text-xs font-medium hover:bg-black/5 disabled:opacity-50"
+                    >
+                      Buy Again
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>

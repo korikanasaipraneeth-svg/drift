@@ -3,6 +3,7 @@ import { withApiHandler, AppError } from "@backend/middleware/api-handler";
 import { requireAuth } from "@backend/lib/rbac";
 import { ensureSeeded } from "@backend/lib/seed";
 import { writeDb } from "@backend/lib/db";
+import { validateAddressFields } from "@backend/services/portal.service";
 
 export const GET = withApiHandler(async () => {
   const user = requireAuth();
@@ -15,9 +16,12 @@ export const POST = withApiHandler(async (request) => {
   const user = requireAuth();
   const db = ensureSeeded();
   const body = await request.json();
-  if (!body.line1 || !body.city || !body.postalCode) {
-    throw new AppError("Address line 1, city, and postal code are required", 400, "VALIDATION_ERROR");
+
+  const errors = validateAddressFields(body);
+  if (errors.length > 0) {
+    throw new AppError(errors[0], 400, "VALIDATION_ERROR");
   }
+
   if (!db.addresses) db.addresses = {};
   const list = db.addresses[user.id] || [];
   const addr = {
@@ -25,12 +29,12 @@ export const POST = withApiHandler(async (request) => {
     label: body.label || "Home",
     fullName: body.fullName || user.name,
     phone: body.phone || "",
-    line1: body.line1,
-    line2: body.line2 || "",
-    city: body.city,
-    state: body.state || "",
-    postalCode: body.postalCode,
-    country: body.country || "US",
+    line1: String(body.line1).trim(),
+    line2: String(body.line2 || "").trim(),
+    city: String(body.city).trim(),
+    state: String(body.state || "").trim(),
+    postalCode: String(body.postalCode).trim(),
+    country: String(body.country || "US").toUpperCase(),
     isDefault: Boolean(body.isDefault),
     isBilling: Boolean(body.isBilling),
   };

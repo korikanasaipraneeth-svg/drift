@@ -4,6 +4,8 @@ import { withApiHandler, AppError } from "@backend/middleware/api-handler";
 import { verifySessionToken } from "@backend/lib/auth";
 import { ensureSeeded } from "@backend/lib/seed";
 import { writeDb } from "@backend/lib/db";
+import { resolveEffectivePrice } from "@backend/services/pricing.service";
+import { ensurePortalCollections, resolveStore } from "@backend/services/portal.service";
 
 const CART_COOKIE = "cw_cart_id";
 
@@ -25,6 +27,14 @@ export const POST = withApiHandler(async (request) => {
   }
 
   const body = await request.json();
+  ensurePortalCollections(db);
+  const store = resolveStore(db, body.storeCode || "default");
+  const policy = store.guestCheckoutPolicy || "optional";
+
+  if (policy === "disabled" && !user) {
+    throw new AppError("Please sign in to complete checkout", 401, "AUTH_REQUIRED");
+  }
+
   const {
     customerInfo,
     deliveryAddress,
@@ -63,11 +73,15 @@ export const POST = withApiHandler(async (request) => {
     if (available < item.quantity) {
       throw new AppError(`Insufficient stock for ${product.name}`, 400, "INSUFFICIENT_STOCK");
     }
-    const unitPrice =
-      product.salePrice && product.salePrice < product.regularPrice
-        ? Number(product.salePrice)
-        : Number(product.regularPrice);
-    const lineTotal = Number((unitPrice * item.quantity).toFixed(2));
+    const pricing = resolveEffectivePrice({
+      product,
+      quantity: item.quantity,
+      user,
+      storeCode: store.code,
+      db,
+    });
+    const unitPrice = pricing.unitPrice;
+    const lineTotal = pricing.lineTotal;
     subtotal += lineTotal;
     orderItems.push({
       productId: product.id,

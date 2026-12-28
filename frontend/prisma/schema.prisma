@@ -407,10 +407,125 @@ model WebsiteSetting {
   currency              String   @default("USD")
   taxRate               Decimal  @default(8.5) @db.Decimal(5, 2)
   freeShippingThreshold Decimal  @default(150) @db.Decimal(10, 2)
+  guestCheckoutPolicy   String   @default("optional") // "optional" | "disabled" | "optional_with_signup"
+  registrationPolicy    String   @default("open") // "open" | "invitation_only"
   maintenanceMode       Boolean  @default(false)
   seoTitle              String?
   seoDescription        String?
   bannerTitle           String?
   bannerSubtitle        String?
   updatedAt             DateTime @updatedAt
+}
+
+model Store {
+  id                  String   @id @default(cuid())
+  code                String   @unique
+  name                String
+  domain              String?
+  currency            String   @default("USD")
+  taxRate             Decimal  @default(8.5) @db.Decimal(5, 2)
+  guestCheckoutPolicy String   @default("optional")
+  registrationPolicy  String   @default("open")
+  sharedCustomerAuth  Boolean  @default(true)
+  isActive            Boolean  @default(true)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model CustomerGroup {
+  id          String      @id @default(cuid())
+  code        String      @unique
+  name        String
+  description String?
+  discountPct Decimal     @default(0) @db.Decimal(5, 2)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  pricelists  Pricelist[]
+}
+
+model Pricelist {
+  id              String          @id @default(cuid())
+  name            String
+  code            String          @unique
+  currency        String          @default("USD")
+  storeCode       String?
+  customerGroupId String?
+  customerId      String?
+  priority        Int             @default(10)
+  isActive        Boolean         @default(true)
+  startsAt        DateTime?
+  endsAt          DateTime?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  customerGroup   CustomerGroup?  @relation(fields: [customerGroupId], references: [id], onDelete: SetNull)
+  rules           PricelistRule[]
+
+  @@index([storeCode])
+  @@index([customerId])
+  @@index([isActive])
+}
+
+model PricelistRule {
+  id           String    @id @default(cuid())
+  pricelistId  String
+  productId    String?
+  variantId    String?
+  minQuantity  Int       @default(1)
+  discountType String    @default("percentage") // "percentage" | "fixed_price" | "fixed_discount"
+  discountVal  Decimal   @db.Decimal(10, 2)
+  startsAt     DateTime?
+  endsAt       DateTime?
+  createdAt    DateTime  @default(now())
+  pricelist    Pricelist @relation(fields: [pricelistId], references: [id], onDelete: Cascade)
+
+  @@index([pricelistId])
+  @@index([productId])
+}
+
+model CustomerInvitation {
+  id          String    @id @default(cuid())
+  email       String
+  name        String?
+  tokenHash   String    @unique
+  status      String    @default("pending") // "pending" | "accepted" | "revoked" | "expired"
+  invitedById String?
+  storeCode   String?
+  expiresAt   DateTime
+  acceptedAt  DateTime?
+  revokedAt   DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([email])
+  @@index([status])
+}
+
+model CustomerSession {
+  id         String    @id @default(cuid())
+  userId     String
+  tokenId    String    @unique
+  userAgent  String?
+  ipAddress  String?
+  lastActive DateTime  @default(now())
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model SecurityAuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  email     String?
+  action    String
+  ipAddress String?
+  userAgent String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([action])
+  @@index([createdAt])
 }
