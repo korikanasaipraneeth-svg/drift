@@ -6,6 +6,16 @@ import { ensureSeeded } from "@backend/lib/seed";
 import { writeDb } from "@backend/lib/db";
 import { resolveEffectivePrice } from "@backend/services/pricing.service";
 import { ensurePortalCollections, resolveStore } from "@backend/services/portal.service";
+import {
+  ensureCheckoutCollections,
+  validateCheckoutAddress,
+  getAvailableDeliveryDates,
+  validateCustomFields,
+  checkInvoiceEligibility,
+  calculateShippingCost,
+  calculateOrderTax,
+  validateOrderQuantities,
+} from "@backend/services/checkout.service";
 
 const CART_COOKIE = "cw_cart_id";
 
@@ -28,6 +38,7 @@ export const POST = withApiHandler(async (request) => {
 
   const body = await request.json();
   ensurePortalCollections(db);
+  ensureCheckoutCollections(db);
   const store = resolveStore(db, body.storeCode || "default");
   const policy = store.guestCheckoutPolicy || "optional";
 
@@ -42,6 +53,7 @@ export const POST = withApiHandler(async (request) => {
     deliveryMethod = "standard",
     pickupLocation,
     preferredDeliveryDate,
+    customFields: submittedCustomFields = {},
     notes,
     paymentMethod = "card",
     simulatePayment = "success",
@@ -59,8 +71,37 @@ export const POST = withApiHandler(async (request) => {
   if (!customerInfo?.name || !customerInfo?.email) {
     throw new AppError("Customer name and email are required", 400, "VALIDATION_ERROR");
   }
-  if (deliveryMethod !== "pickup" && (!deliveryAddress?.line1 || !deliveryAddress?.city || !deliveryAddress?.postalCode)) {
-    throw new AppError("Complete delivery address is required", 400, "VALIDATION_ERROR");
+
+  const addrErrors = validateCheckoutAddress(deliveryAddress, deliveryMethod);
+  if (addrErrors.length > 0) {
+    throw new AppError(addrErrors[0], 400, "VALIDATION_ERROR");
+  }
+
+  if (deliveryMethod === "pickup") {
+    const validPickup = (db.pickupLocations || []).find(
+      (p) => (p.id === pickupLocation || p.code === pickupLocation) && p.isActive !== false
+    );
+    if (!validPickup) {
+      throw new AppError("Please select a valid pickup location", 400, "INVALID_PICKUP_LOCATION");
+    }
+  }
+
+  if (preferredDeliveryDate) {
+    const availableDates = getAvailableDeliveryDates(db, { deliveryMethod });
+    const match = availableDates.find((d) => d.date === preferredDeliveryDate && d.available);
+    if (!match) {
+      throw new AppError("Selected delivery date is not available", 400, "INVALID_DELIVERY_DATE");
+    }
+  }
+
+  const { errors: cfErrors } = validateCustomFields(db, submittedCustomFields);
+  if (cfErrors.length > 0) {
+    throw new AppError(cfErrors[0], 400, "VALIDATION_ERROR");
+  }
+
+  const moqErrors = validateOrderQuantities(cart.items, db.products || []);
+  if (moqErrors.length > 0) {
+    throw new AppError(moqErrors[0], 400, "MOQ_VIOLATION");
   }
 
   // Server-side price & stock verification
@@ -129,9 +170,22 @@ export const POST = withApiHandler(async (request) => {
   }
 
   const taxable = Math.max(0, subtotal - discount);
-  const tax = Number((taxable * 0.085).toFixed(2));
-  const shipping =
-    deliveryMethod === "express" ? 18 : deliveryMethod === "pickup" ? 0 : subtotal >= 150 ? 0 : 10;
+  const shippingCalc = calculateShippingCost(db, { deliveryMethod, subtotal });
+  const shipping = shippingCalc.shippingCost;
+  const taxCalc = calculateOrderTax(db, {
+    taxableAmount: taxable,
+    shippingCost: shipping,
+    country: deliveryAddress?.country || "US",
+    state: deliveryAddress?.state || "",
+  });
+  const tax = taxCalc.totalTax;
+
+  if (paymentMethod === "invoice") {
+    const eligibility = checkInvoiceEligibility(db, user, taxable + shipping + tax);
+    if (!eligibility.eligible) {
+      throw new AppError(eligibility.reason || "Not eligible for Pay on Invoice", 403, "INVOICE_NOT_ELIGIBLE");
+    }
+  }
   const total = Number(Math.max(0, taxable + tax + shipping - giftCardApplied).toFixed(2));
 
   // Sandbox payment verification

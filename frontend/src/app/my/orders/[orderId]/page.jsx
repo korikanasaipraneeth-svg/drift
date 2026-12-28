@@ -110,6 +110,35 @@ export default function OrderDetailPage({ params }) {
           )}
 
           <div className="rounded-3xl border border-black/10 bg-white p-6">
+            <h2 className="mb-4 font-serif text-xl font-semibold">Order & Delivery Timeline</h2>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+              {[
+                { key: "placed", label: "Order Placed", done: true },
+                { key: "payment", label: "Payment Confirmed", done: data.order.paymentStatus === "paid" || data.order.status !== "pending" },
+                { key: "processing", label: "Processing", done: ["confirmed", "preparing", "packed", "shipped", "delivered"].includes((data.order.status || "").toLowerCase()) },
+                { key: "shipped", label: "Shipped", done: ["shipped", "delivered"].includes((data.order.status || "").toLowerCase()) },
+                { key: "delivered", label: "Delivered", done: (data.order.status || "").toLowerCase() === "delivered" },
+              ].map((st) => (
+                <div
+                  key={st.key}
+                  className={`rounded-2xl border p-3 text-xs ${
+                    st.done ? "border-emerald-200 bg-emerald-50 text-emerald-800" : "border-black/10 bg-black/[0.02] text-ink/50"
+                  }`}
+                >
+                  <p className="font-semibold">{st.label}</p>
+                  <p className="mt-1">{st.done ? "Completed" : "Pending"}</p>
+                </div>
+              ))}
+            </div>
+            {data.shipments?.length > 0 && (
+              <div className="mt-4 text-xs text-ink/70">
+                Carrier: <span className="font-medium">{data.shipments[0].carrier || "Standard"}</span> · Tracking:{" "}
+                <span className="font-mono font-medium">{data.shipments[0].trackingNumber || "Pending"}</span>
+              </div>
+            )}
+          </div>
+
+          <div className="rounded-3xl border border-black/10 bg-white p-6">
             <h2 className="mb-4 font-serif text-xl font-semibold">Items</h2>
             <div className="divide-y divide-black/5 text-sm">
               {(data.order.items || []).map((item, idx) => (
